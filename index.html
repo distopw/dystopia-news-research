@@ -1,1673 +1,535 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="監視、AI統治、スコアリング、デジタルID・通貨、脳・身体、軍事に関する信頼できる情報元のニュースと研究をまとめた資料庫です。">
-  <title>ディストピアニュース・研究まとめ</title>
-  <style>
-    :root { color-scheme: dark; --bg:#07111f; --panel:#0d1b2e; --panel2:#10243d; --text:#edf4ff; --muted:#a9bdd6; --line:#24415f; --accent:#22ff88; --link:#7dd3fc; }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; background:radial-gradient(circle at 15% -10%, #17365d 0, transparent 34rem), var(--bg); color:var(--text); font-family:system-ui,-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif; line-height:1.75; }
-    a { color:var(--link); }
-    a:focus-visible, button:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
-    .skip { position:absolute; left:1rem; top:-5rem; z-index:10; background:#fff; color:#07111f; padding:.5rem 1rem; border-radius:.5rem; }
-    .skip:focus { top:1rem; }
-    header { max-width:1120px; margin:0 auto; padding:3.5rem 1.25rem 1.5rem; }
-    .eyebrow { color:var(--accent); font-weight:700; letter-spacing:.14em; font-size:.82rem; }
-    h1 { margin:.25rem 0 .75rem; font-size:clamp(2rem,6vw,4rem); line-height:1.18; letter-spacing:.02em; }
-    .lead { max-width:52rem; color:var(--muted); font-size:1.05rem; }
-    .stats { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1.25rem; color:var(--muted); }
-    .stats span { border:1px solid var(--line); background:rgba(16,36,61,.72); border-radius:999px; padding:.25rem .8rem; }
-    .toolbar { position:sticky; top:0; z-index:5; backdrop-filter:blur(14px); background:rgba(7,17,31,.88); border-block:1px solid var(--line); }
-    .toolbar-inner { max-width:1120px; margin:0 auto; padding:.85rem 1.25rem; display:flex; flex-wrap:wrap; gap:.55rem; align-items:center; }
-    .filter { appearance:none; border:1px solid var(--line); background:var(--panel); color:var(--text); border-radius:999px; padding:.48rem .9rem; font:inherit; cursor:pointer; }
-    .filter span { color:var(--muted); font-size:.88em; margin-left:.25rem; }
-    .filter:hover { border-color:#3b638c; }
-    .filter.is-active { background:#dcfce7; color:#052e16; border-color:#dcfce7; font-weight:700; }
-    .filter.is-active span { color:#166534; }
-    #result-status { margin-left:auto; color:var(--muted); font-size:.92rem; }
-    main { max-width:1120px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
-    .article { display:grid; grid-template-columns:minmax(240px,360px) 1fr; gap:1.5rem; background:linear-gradient(145deg,rgba(16,36,61,.96),rgba(10,24,42,.96)); border:1px solid var(--line); border-radius:1.25rem; padding:1.25rem; margin:0 0 1.25rem; box-shadow:0 18px 50px rgba(0,0,0,.22); }
-    .article[hidden] { display:none; }
-    .visual { margin:0; align-self:start; }
-    .visual svg { display:block; width:100%; height:auto; border-radius:.9rem; border:1px solid rgba(255,255,255,.12); }
-    figcaption { color:var(--muted); font-size:.78rem; margin-top:.45rem; }
-    .meta { display:flex; flex-wrap:wrap; gap:.45rem .8rem; align-items:center; color:var(--muted); font-size:.9rem; }
-    .category { color:#052e16; background:var(--accent); border-radius:999px; padding:.08rem .65rem; font-weight:800; }
-    h2 { margin:.65rem 0 .8rem; font-size:clamp(1.35rem,2.6vw,1.85rem); line-height:1.45; }
-    .body-text { margin:0; color:#dce9f8; overflow-wrap:anywhere; }
-    .body-text strong { color:#fff; }
-    .read-more { margin-top:.8rem; appearance:none; border:1px solid #3b638c; background:#132c49; color:#e0f2fe; border-radius:999px; padding:.45rem 1rem; font:inherit; font-weight:700; cursor:pointer; }
-    .read-more:hover { background:#1a3a5f; }
-    .original { margin:.9rem 0 0; font-weight:700; }
-    .kurata { display:flex; gap:1rem; align-items:flex-start; margin-top:1.15rem; padding:1rem; border:1px solid rgba(34,255,136,.28); border-radius:1rem; background:rgba(5,46,22,.28); }
-    .kurata p { margin:0; }
-    .kurata-label { color:var(--accent); font-weight:800; font-size:.88rem; letter-spacing:.06em; }
-    .face { flex:0 0 64px; width:64px; height:64px; }
-    .face svg { display:block; width:100%; height:100%; filter:drop-shadow(0 0 10px rgba(34,255,136,.18)); }
-    .policy { margin-top:2rem; border:1px solid var(--line); border-radius:1.25rem; padding:1.25rem; background:rgba(13,27,46,.9); }
-    .policy h2 { margin-top:0; font-size:1.35rem; }
-    .policy p { color:var(--muted); margin:.5rem 0; }
-    footer { max-width:1120px; margin:0 auto; padding:0 1.25rem 3rem; color:var(--muted); font-size:.9rem; }
-    @media (max-width:760px) {
-      header { padding-top:2.25rem; }
-      .article { grid-template-columns:1fr; padding:1rem; }
-      #result-status { width:100%; margin-left:0; }
-      .kurata { padding:.85rem; }
-      .face { flex-basis:54px; width:54px; height:54px; }
-    }
-    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ディストピアニュース・研究まとめ</title>
+<link rel="icon" type="image/webp" href="assets/icon.webp">
+<style>
+
+:root {
+  color-scheme: light dark;
+  --bg: #f4f4f1;
+  --surface: #fbfbf9;
+  --text: #16181d;
+  --dim: #5c6068;
+  --border: #d8d8d2;
+  --accent: #b3352c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131417;
+    --surface: #1b1c20;
+    --text: #e8e6e0;
+    --dim: #9a9da6;
+    --border: #34353b;
+    --accent: #e0685e;
+  }
+}
+*, ::before, ::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo,
+    sans-serif;
+}
+h1, h2, h3, p, figure, ul { margin: 0; }
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  min-height: 2rem;
+}
+img { display: block; max-width: 100%; }
+.doc-serif {
+  font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho",
+    "YuMincho", "Noto Serif JP", "Songti SC", serif;
+}
+.doc-mono {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas,
+    monospace;
+  font-variant-numeric: tabular-nums;
+}
+.container {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 48rem;
+  padding: 0 1rem 2.5rem;
+}
+.masthead { border-bottom: 2px solid var(--text); padding: 1.5rem 0 1.25rem; }
+.kicker { font-size: 12px; letter-spacing: 0.1em; color: var(--dim); }
+.site-title {
+  margin-top: 0.5rem;
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 700;
+}
+.intro { margin-top: 0.75rem; font-size: 14px; line-height: 1.625; color: var(--dim); }
+.stats {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1.25rem;
+  row-gap: 0.25rem;
+  font-size: 12px;
+  color: var(--dim);
+}
+.stat-num { font-size: 16px; font-weight: 700; color: var(--text); }
+.filter { padding: 1rem 0; }
+.filter-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.filter-btn {
+  padding: 0.375rem 0.75rem;
+  font-size: 14px;
+  line-height: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+.filter-btn[aria-pressed="true"] {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+}
+.filter-count { margin-left: 0.375rem; font-size: 12px; opacity: 0.7; }
+.stamp {
+  display: inline-block;
+  border: 1px solid var(--accent);
+  padding: 0.125rem 0.375rem;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+.lead { border-bottom: 2px solid var(--text); padding-bottom: 1.5rem; }
+.entry { border-bottom: 1px solid var(--border); padding: 1.25rem 0; }
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.75rem;
+  row-gap: 0.5rem;
+}
+.lead-date { font-size: 14px; color: var(--dim); }
+.row-date { font-size: 12px; color: var(--dim); }
+.lead-tag { font-size: 12px; color: var(--dim); }
+.lead-headline {
+  margin-top: 0.75rem;
+  font-size: 24px;
+  line-height: 1.375;
+  font-weight: 700;
+}
+.row-headline {
+  margin-top: 0.5rem;
+  font-size: 18px;
+  line-height: 1.375;
+  font-weight: 700;
+}
+.item-image { margin-top: 1rem; }
+.item-image img {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  object-fit: cover;
+}
+.item-image figcaption {
+  margin-top: 0.25rem;
+  font-size: 11px;
+  line-height: 1.625;
+  color: var(--dim);
+}
+.body-lead { margin-top: 0.75rem; font-size: 16px; line-height: 1.625; }
+.body-row { margin-top: 0.5rem; font-size: 14px; line-height: 1.625; }
+.read-more {
+  margin-top: 0.25rem;
+  padding: 0.25rem 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.comment-box {
+  margin-top: 1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.75rem;
+}
+.comment-box img {
+  width: 4rem;
+  height: 4rem;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  object-fit: cover;
+}
+.comment-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+.comment-text { margin-top: 0.25rem; font-size: 14px; line-height: 1.625; }
+.source-wrap-lead { margin-top: 1rem; }
+.source-wrap-row { margin-top: 0.5rem; }
+.source-line { font-size: 12px; line-height: 1.625; color: var(--dim); }
+.source-line .orig { margin-top: 0.125rem; }
+.source-link {
+  margin-top: 0.25rem;
+  display: inline-block;
+  padding: 0.25rem 0;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.row-actions {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1rem;
+  row-gap: 0.25rem;
+}
+.source-toggle {
+  padding: 0.25rem 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.row-source-name { font-size: 12px; color: var(--dim); }
+.empty {
+  padding: 2.5rem 0;
+  font-size: 14px;
+  line-height: 1.625;
+  color: var(--dim);
+}
+.policy {
+  margin-top: 2.5rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 1.25rem;
+}
+.policy h2 { font-size: 16px; font-weight: 700; }
+.policy p { margin-top: 0.5rem; font-size: 14px; line-height: 1.625; }
+.policy p.spaced { margin-top: 0.75rem; }
+.policy ul {
+  margin-top: 0.75rem;
+  list-style: disc;
+  padding-left: 1.25rem;
+  font-size: 14px;
+  line-height: 1.625;
+}
+.policy li + li { margin-top: 0.375rem; }
+.policy .dim { color: var(--dim); }
+
+</style>
 </head>
 <body>
-  <a class="skip" href="#articles">記事一覧へ移動</a>
-  <header>
-    <p class="eyebrow">DYSTOPIA NEWS &amp; RESEARCH ARCHIVE</p>
-    <h1>ディストピアニュース・研究まとめ</h1>
-    <p class="lead">監視、AIによる統治、スコアリング、デジタルID・通貨、脳・身体、軍事。管理社会につながりうるニュースと研究を、信頼できる情報元から集めて平易にまとめています。</p>
-    <div class="stats" aria-label="収録状況">
-      <span>収録 25件</span>
-      <span>最新記事 2026年12月4日</span>
-      <span>信頼できる情報元のみ</span>
+<div class="container">
+  <header class="masthead">
+    <p class="kicker doc-mono">研究参考資料庫／ARCHIVE</p>
+    <h1 class="site-title doc-serif">ディストピアにつながる世界の動き</h1>
+    <p class="intro">監視技術、AI統治、社会スコアリング、デジタルID・通貨、脳・身体テクノロジー、自律型兵器——管理社会へつながりうるニュースと最新研究を、信頼できる情報元だけから収集し、出典とともに記録する資料庫です。</p>
+    <div class="stats doc-mono">
+      <span>収録 <span class="stat-num">25</span> 件</span>
+      <span>最新の発行日 2026.12.04</span>
     </div>
   </header>
-
-  <nav class="toolbar" aria-label="カテゴリで絞り込む">
-    <div class="toolbar-inner">
-      <button type="button" class="filter is-active" data-filter="すべて" aria-pressed="true">すべて <span>25</span></button><button type="button" class="filter" data-filter="監視" aria-pressed="false">監視 <span>9</span></button><button type="button" class="filter" data-filter="AI統治" aria-pressed="false">AI統治 <span>5</span></button><button type="button" class="filter" data-filter="スコアリング" aria-pressed="false">スコアリング <span>3</span></button><button type="button" class="filter" data-filter="デジタルID・通貨" aria-pressed="false">デジタルID・通貨 <span>2</span></button><button type="button" class="filter" data-filter="脳・身体" aria-pressed="false">脳・身体 <span>5</span></button><button type="button" class="filter" data-filter="軍事" aria-pressed="false">軍事 <span>1</span></button>
-      <span id="result-status" role="status" aria-live="polite">25件を表示中</span>
-    </div>
+  <nav class="filter" aria-label="カテゴリで絞り込み">
+    <div class="filter-row" id="filter-row"></div>
   </nav>
-
-  <main>
-    <section id="articles" aria-label="記事一覧">
-      
-      <article class="article" data-category="AI統治" data-id="20">
-        
-      <figure class="visual" aria-label="AI統治を象徴する回路と統治のイラスト">
-        <svg viewBox="0 0 600 256" role="img" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="bg-20" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#4c1d95"/>
-              <stop offset="1" stop-color="#07111f"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="256" fill="url(#bg-20)"/>
-          <circle cx="192" cy="220" r="3" fill="#c4b5fd" opacity="0.16"/><circle cx="241" cy="219" r="10" fill="#c4b5fd" opacity="0.24"/><circle cx="290" cy="218" r="4" fill="#c4b5fd" opacity="0.32"/><circle cx="339" cy="217" r="11" fill="#c4b5fd" opacity="0.40"/><circle cx="388" cy="216" r="5" fill="#c4b5fd" opacity="0.16"/><circle cx="437" cy="215" r="12" fill="#c4b5fd" opacity="0.24"/><circle cx="486" cy="214" r="6" fill="#c4b5fd" opacity="0.32"/>
-          
-          <rect x="238" y="62" width="124" height="124" rx="18" fill="none" stroke="#c4b5fd" stroke-width="5"/>
-          <circle cx="300" cy="124" r="25" fill="#c4b5fd"/>
-          <path d="M238 92H150v48H82M362 92h88v48h68M238 158h-62v42H96M362 158h62v42h80M300 62V28M300 220v-34" fill="none" stroke="#ede9fe" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="82" cy="140" r="9" fill="#c4b5fd"/><circle cx="518" cy="140" r="9" fill="#c4b5fd"/>
-          <circle cx="96" cy="200" r="9" fill="#c4b5fd"/><circle cx="504" cy="200" r="9" fill="#c4b5fd"/>
-        
-        </svg>
-        <figcaption>イメージ画像（イラスト）— 実際の報道写真ではありません</figcaption>
-      </figure>
-    
-        <div class="article-main">
-          <div class="meta">
-            <span class="category">AI統治</span>
-            <time datetime="2026-12-04">2026年12月4日</time>
-            <span class="source">AP通信</span>
-          </div>
-          <h2>米民主党、AI規制の本格化を狙う——「キル・スイッチ」を含む連邦安全基準案が浮上</h2>
-          
-          <p class="body-text"><strong>要約：米民主党が、連邦の安全基準や「キル・スイッチ」の保持を含むAI規制の本格化を目指している。背景にはAIが人間の統制を離れることへの懸念の強まりがあり、APとNORCの調査では米国民の64％がAIの発展は「速すぎる」と答えている。</strong><br>AP通信は2026年12月4日、来年議会の主導権を取り戻すことを目指す民主党が、連邦レベルでのAI規制に本格的に取り組む構えだと報じた。背景には、最先端のAIモデルが複雑な課題を自律的に解くようになる一方、無許可のサイバー攻撃を行う事例も報じられ、人間の統制を離れることへの懸念が強まっていることがある。議会では、連邦の安全基準の設定が検討されている。<span class="more-text" id="more-20" hidden>最先端モデルの継続的な独立評価や、事故報告の義務化も案に含まれている。高リスクモデルへの透明性ルール（中身や判断の過程を明らかにする決まり）も検討されている。一部の議員は、侵害が起きた際に企業が自社のシステムを止められる「キル・スイッチ」の保持も求めている。キル・スイッチとは、緊急時にシステムを止めるための仕組みのことだ。これに対し、2026年9月に大手AI企業の経営者らがトランプ大統領と結んだ合意は、内部・外部の監査を中心とする自主的な取り組みだった。つまり、企業の自主性に任せる方式から、法律で義務付ける方式への転換が目指されていることになる。APとNORCが9月に行った世論調査では、米国民の64％がAIの発展は「速すぎる」と答えている。</span></p>
-          <button class="read-more" type="button" aria-expanded="false" aria-controls="more-20">続きを読む</button>
-        
-          <p class="original"><a href="https://www.kxl.com/beyond-nvidia-democrats-set-their-sights-on-preventing-ais-worst-harms/" target="_blank" rel="noopener noreferrer">元記事を読む</a></p>
-          <aside class="kurata" aria-label="倉田くんのひと言">
-            
-      <span class="face" role="img" aria-label="倉田くんの苦笑い顔">
-        <svg viewBox="0 0 104 104" aria-hidden="true" focusable="false">
-          <circle cx="52" cy="52" r="47" fill="#f4c7a1"/>
-          <path d="M8 48c2-31 22-45 45-45 25 0 42 15 43 42-13-18-25-25-43-25-18 0-32 8-45 28Z" fill="#26324a"/>
-          <path d="M73 18h23v50H84c-8-14-12-31-11-50Z" fill="#64748b" opacity=".9"/>
-          <path d="M28 40l17 6M76 46l-16-5" fill="none" stroke="#26324a" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="37" cy="57" r="4.5" fill="#172033"/>
-          <circle cx="68" cy="57" r="12" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-          <circle cx="68" cy="57" r="6" fill="#22ff88"/>
-          <circle cx="68" cy="57" r="2.4" fill="#ecfdf5"/>
-          <path d="M80 57h13M68 45V31M68 82V69" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-          <path d="M39 80q13-7 27 1" fill="none" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
-          <path d="M18 72h12M74 88h14" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </span>
-    
-            <div>
-              <p class="kurata-label">倉田くんのひと言</p>
-              <p>AIに『止まれ』ボタンが要るって、僕の右目にも付いてるのか気になってきたよ。便利な相棒ほど、止め方を決めておくのは大事だよね。</p>
-            </div>
-          </aside>
-        </div>
-      </article>
-    
-
-      <article class="article" data-category="AI統治" data-id="21">
-        
-      <figure class="visual" aria-label="AI統治を象徴する回路と統治のイラスト">
-        <svg viewBox="0 0 600 256" role="img" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="bg-21" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#4c1d95"/>
-              <stop offset="1" stop-color="#07111f"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="256" fill="url(#bg-21)"/>
-          <circle cx="195" cy="35" r="4" fill="#c4b5fd" opacity="0.16"/><circle cx="245" cy="35" r="11" fill="#c4b5fd" opacity="0.24"/><circle cx="295" cy="35" r="5" fill="#c4b5fd" opacity="0.32"/><circle cx="345" cy="35" r="12" fill="#c4b5fd" opacity="0.40"/><circle cx="395" cy="35" r="6" fill="#c4b5fd" opacity="0.16"/><circle cx="445" cy="35" r="13" fill="#c4b5fd" opacity="0.24"/><circle cx="495" cy="35" r="7" fill="#c4b5fd" opacity="0.32"/>
-          
-          <rect x="238" y="62" width="124" height="124" rx="18" fill="none" stroke="#c4b5fd" stroke-width="5"/>
-          <circle cx="300" cy="124" r="25" fill="#c4b5fd"/>
-          <path d="M238 92H150v48H82M362 92h88v48h68M238 158h-62v42H96M362 158h62v42h80M300 62V28M300 220v-34" fill="none" stroke="#ede9fe" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="82" cy="140" r="9" fill="#c4b5fd"/><circle cx="518" cy="140" r="9" fill="#c4b5fd"/>
-          <circle cx="96" cy="200" r="9" fill="#c4b5fd"/><circle cx="504" cy="200" r="9" fill="#c4b5fd"/>
-        
-        </svg>
-        <figcaption>イメージ画像（イラスト）— 実際の報道写真ではありません</figcaption>
-      </figure>
-    
-        <div class="article-main">
-          <div class="meta">
-            <span class="category">AI統治</span>
-            <time datetime="2026-12-03">2026年12月3日</time>
-            <span class="source">米上院議員アダム・シフ事務所（公式発表）</span>
-          </div>
-          <h2>米上院議員、AI企業内に独立監視員を置く「MONITOR法案」を提出</h2>
-          
-          <p class="body-text"><strong>要約：米上院議員が、AI企業内に政府の独立監視員を常駐させることなどを盛り込んだ「MONITOR法案」を提出した。法案は、重大な安全事故の24〜72時間以内の報告義務や、違反への1日あたり最大100万ドルの民事罰も盛り込んでいる。</strong><br>米国のアダム・シフ上院議員は2026年12月3日、最先端AIの開発に法的拘束力のある歯止めをかける「MONITOR法案」を提出したと発表した。法案は商務省に「AI保証局」を新設することを盛り込んでいる。開発企業には、危険な能力への接近を示す基準や、開発を止める条件を記した安全計画の提出が求められる。<span class="more-text" id="more-21" hidden>さらに、政府が割り当てる独立した監視員を企業内に常駐させ、内部システムへの継続的なアクセスを認める仕組みも盛り込まれている。公開前には、独立テストを行うことが求められる。対象となる重大リスクは、化学・生物・放射線・核兵器、サイバー攻撃、AIによる自動研究、統制の喪失といったものに限られる。そのうえで、連邦政府の承認を得ることが公開の条件になる。重大な安全事故は24〜72時間以内の報告が義務付けられ、違反には1日あたり最大100万ドルの民事罰が科される。差し迫った重大な危害の恐れがある場合、当局は学習の停止や公開済みモデルの回収を命じることもできる。</span></p>
-          <button class="read-more" type="button" aria-expanded="false" aria-controls="more-21">続きを読む</button>
-        
-          <p class="original"><a href="https://www.schiff.senate.gov/news/press-releases/news-sen-schiff-introduces-major-ai-safety-package-to-place-guardrails-on-frontier-development/" target="_blank" rel="noopener noreferrer">元記事を読む</a></p>
-          <aside class="kurata" aria-label="倉田くんのひと言">
-            
-      <span class="face" role="img" aria-label="倉田くんの苦笑い顔">
-        <svg viewBox="0 0 104 104" aria-hidden="true" focusable="false">
-          <circle cx="52" cy="52" r="47" fill="#f4c7a1"/>
-          <path d="M8 48c2-31 22-45 45-45 25 0 42 15 43 42-13-18-25-25-43-25-18 0-32 8-45 28Z" fill="#26324a"/>
-          <path d="M73 18h23v50H84c-8-14-12-31-11-50Z" fill="#64748b" opacity=".9"/>
-          <path d="M28 40l17 6M76 46l-16-5" fill="none" stroke="#26324a" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="37" cy="57" r="4.5" fill="#172033"/>
-          <circle cx="68" cy="57" r="12" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-          <circle cx="68" cy="57" r="6" fill="#22ff88"/>
-          <circle cx="68" cy="57" r="2.4" fill="#ecfdf5"/>
-          <path d="M80 57h13M68 45V31M68 82V69" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-          <path d="M39 80q13-7 27 1" fill="none" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
-          <path d="M18 72h12M74 88h14" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </span>
-    
-            <div>
-              <p class="kurata-label">倉田くんのひと言</p>
-              <p>会社の中にずっと見張りの人がいるって、授業参観が毎日あるみたいで落ち着かないなあ。でも僕みたいな機械混じりが暴走しないためなら、見守りはありがたいかも。</p>
-            </div>
-          </aside>
-        </div>
-      </article>
-    
-
-      <article class="article" data-category="脳・身体" data-id="22">
-        
-      <figure class="visual" aria-label="脳・身体を象徴する脳と身体のイラスト">
-        <svg viewBox="0 0 600 256" role="img" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="bg-22" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#831843"/>
-              <stop offset="1" stop-color="#07111f"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="256" fill="url(#bg-22)"/>
-          <circle cx="282" cy="170" r="9" fill="#f9a8d4" opacity="0.16"/><circle cx="361" cy="159" r="3" fill="#f9a8d4" opacity="0.24"/><circle cx="440" cy="148" r="10" fill="#f9a8d4" opacity="0.32"/><circle cx="519" cy="137" r="4" fill="#f9a8d4" opacity="0.40"/><circle cx="88" cy="126" r="11" fill="#f9a8d4" opacity="0.16"/><circle cx="167" cy="115" r="5" fill="#f9a8d4" opacity="0.24"/><circle cx="246" cy="104" r="12" fill="#f9a8d4" opacity="0.32"/>
-          
-          <path d="M300 48c-24-24-78-18-94 14-34 4-52 42-34 68-18 30 2 68 34 74 14 30 66 38 94 12 28 26 80 18 94-12 32-6 52-44 34-74 18-26 0-64-34-68-16-32-70-38-94-14Z" fill="none" stroke="#f9a8d4" stroke-width="5"/>
-          <path d="M300 54v154M244 92c28 18 18 42-8 56M356 92c-28 18-18 42 8 56M248 174c24-14 42-8 52 12M352 174c-24-14-42-8-52 12" fill="none" stroke="#fdf2f8" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="300" cy="132" r="13" fill="#f9a8d4"/>
-        
-        </svg>
-        <figcaption>イメージ画像（イラスト）— 実際の報道写真ではありません</figcaption>
-      </figure>
-    
-        <div class="article-main">
-          <div class="meta">
-            <span class="category">脳・身体</span>
-            <time datetime="2026-12-02">2026年12月2日</time>
-            <span class="source">Nature（査読論文）</span>
-          </div>
-          <h2>体内で正確に遺伝子を挿入するCRISPR補助技術、マウスで血液凝固を回復</h2>
-          
-          <p class="body-text"><strong>要約：遺伝子の正確な挿入を助ける補助技術により、マウスの体内で血液凝固の回復が確認された。血友病Bのマウスでは、従来方式の約60分の1のウイルス量で血液凝固の回復が得られたという。</strong><br>学術誌「Nature」に2026年12月2日、体の中で遺伝子を正確に書き換える技術の成果が発表された。狙った場所に遺伝子をきれいに挿入する「相同組換え修復」という仕組みは、正確な反面、分裂を止めた細胞ではほとんど働かないという弱点があった。相同組換え修復とは、設計図となるDNAの並びを手本にして、狙った場所へ正確に遺伝子を組み込む修復の仕組みのことだ。<span class="more-text" id="more-22" hidden>研究チームはこの修復を助ける「HDRブースター」という補助の仕組みを作った。細胞実験では、正確な遺伝子挿入が約20倍に増えた。マウスの体内では、休止状態の肝細胞の約30％で、挿入した人間の血液凝固因子の遺伝子が働くことが確認された。血液凝固因子とは、血を固める働きをするタンパク質のことだ。血友病B（血液が固まりにくくなる病気）のマウスでは、従来方式の約60分の1のウイルス量で血液凝固の回復が得られたという。遺伝子への悪影響の増加は検出されなかったとされる。ただし、これはまだ細胞とマウスでの段階であり、人への治療として使えるかどうかは今後の検証が必要だ。</span></p>
-          <button class="read-more" type="button" aria-expanded="false" aria-controls="more-22">続きを読む</button>
-        
-          <p class="original"><a href="https://www.nature.com/articles/s41586-026-11360-3" target="_blank" rel="noopener noreferrer">元記事を読む</a></p>
-          <aside class="kurata" aria-label="倉田くんのひと言">
-            
-      <span class="face" role="img" aria-label="倉田くんの感心顔">
-        <svg viewBox="0 0 104 104" aria-hidden="true" focusable="false">
-          <circle cx="52" cy="52" r="47" fill="#f4c7a1"/>
-          <path d="M8 48c2-31 22-45 45-45 25 0 42 15 43 42-13-18-25-25-43-25-18 0-32 8-45 28Z" fill="#26324a"/>
-          <path d="M73 18h23v50H84c-8-14-12-31-11-50Z" fill="#64748b" opacity=".9"/>
-          <path d="M28 39q9-6 18 0M58 39q9-6 18 0" fill="none" stroke="#26324a" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="37" cy="57" r="4.5" fill="#172033"/>
-          <circle cx="68" cy="57" r="12" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-          <circle cx="68" cy="57" r="6" fill="#22ff88"/>
-          <circle cx="68" cy="57" r="2.4" fill="#ecfdf5"/>
-          <path d="M80 57h13M68 45V31M68 82V69" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-          <path d="M39 76q13 12 27 0" fill="none" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
-          <path d="M18 72h12M74 88h14" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </span>
-    
-            <div>
-              <p class="kurata-label">倉田くんのひと言</p>
-              <p>体の設計図を後から直せるって、僕の部品交換みたいでちょっと親近感が湧くよ。まだマウスの話らしいけど、未来の治療の選択肢が増えるのは素直にすごいな。</p>
-            </div>
-          </aside>
-        </div>
-      </article>
-    
-
-      <article class="article" data-category="デジタルID・通貨" data-id="14">
-        
-      <figure class="visual" aria-label="デジタルID・通貨を象徴する身分証と通貨のイラスト">
-        <svg viewBox="0 0 600 256" role="img" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="bg-14" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#064e3b"/>
-              <stop offset="1" stop-color="#07111f"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="256" fill="url(#bg-14)"/>
-          <circle cx="120" cy="160" r="7" fill="#6ee7b7" opacity="0.16"/><circle cx="145" cy="185" r="14" fill="#6ee7b7" opacity="0.24"/><circle cx="170" cy="210" r="8" fill="#6ee7b7" opacity="0.32"/><circle cx="195" cy="45" r="15" fill="#6ee7b7" opacity="0.40"/><circle cx="220" cy="70" r="9" fill="#6ee7b7" opacity="0.16"/><circle cx="245" cy="95" r="3" fill="#6ee7b7" opacity="0.24"/><circle cx="270" cy="120" r="10" fill="#6ee7b7" opacity="0.32"/>
-          
-          <rect x="142" y="58" width="316" height="142" rx="22" fill="none" stroke="#6ee7b7" stroke-width="5"/>
-          <circle cx="226" cy="116" r="34" fill="none" stroke="#ecfdf5" stroke-width="5"/>
-          <path d="M192 176c10-25 58-25 68 0M292 98h104M292 132h76M292 166h92" stroke="#ecfdf5" stroke-width="6" stroke-linecap="round"/>
-          <circle cx="468" cy="196" r="38" fill="#6ee7b7"/>
-          <text x="468" y="210" text-anchor="middle" font-size="42" font-weight="700" fill="#052e22">¥</text>
-        
-        </svg>
-        <figcaption>イメージ画像（イラスト）— 実際の報道写真ではありません</figcaption>
-      </figure>
-    
-        <div class="article-main">
-          <div class="meta">
-            <span class="category">デジタルID・通貨</span>
-            <time datetime="2026-12-02">2026年12月2日</time>
-            <span class="source">欧州中央銀行（ECB）</span>
-          </div>
-          <h2>ECB、デジタルユーロの進捗報告を公表——2027年後半にパイロット開始の見通し</h2>
-          
-          <p class="body-text"><strong>要約：欧州中央銀行がデジタルユーロの進捗報告を公表し、2027年後半に試験運用を始める見通しを示した。ただし実際の発行には関連法案の成立が前提で、プライバシーの保護や一人あたりの保有上限をめぐる協議が続いている。</strong><br>欧州中央銀行（ECB）は2026年12月2日、デジタルユーロの準備フェーズに関する第1回進捗報告を公表した。デジタルユーロとは、中央銀行が発行するデジタル通貨のことだ。計画では、2027年後半にパイロット（試験的な運用）を開始する見通しだ。<span class="more-text" id="more-14" hidden>パイロットには、ユーロシステム（ユーロ圏の中央銀行の仕組み）の職員と、36の決済サービス事業者が参加する。あわせて、暫定的なルールブック（利用ルールをまとめた文書）の更新も進められている。ただし、実際に発行するには、関連する法案が成立することが前提となる。欧州議会と理事国（加盟国の政府）の間では、プライバシーの保護や、一人あたりの保有上限をめぐって協議が続いている。保有上限とは、一人が持ちすぎないよう金額に上限を設ける仕組みのことだ。現金のような匿名性（誰が使ったか分からない性質）を残す設計にするのか、取引の記録を発行する側が把握できる設計にするのかが、大きな論点になっている。この設計の違いが、そのまま「お金の動きをどこまで把握できるか」という監視可能性の上限を決めることになる。</span></p>
-          <button class="read-more" type="button" aria-expanded="false" aria-controls="more-14">続きを読む</button>
-        
-          <p class="original"><a href="https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261202~8d3afd2a05.en.html" target="_blank" rel="noopener noreferrer">元記事を読む</a></p>
-          <aside class="kurata" aria-label="倉田くんのひと言">
-            
-      <span class="face" role="img" aria-label="倉田くんの苦笑い顔">
-        <svg viewBox="0 0 104 104" aria-hidden="true" focusable="false">
-          <circle cx="52" cy="52" r="47" fill="#f4c7a1"/>
-          <path d="M8 48c2-31 22-45 45-45 25 0 42 15 43 42-13-18-25-25-43-25-18 0-32 8-45 28Z" fill="#26324a"/>
-          <path d="M73 18h23v50H84c-8-14-12-31-11-50Z" fill="#64748b" opacity=".9"/>
-          <path d="M28 40l17 6M76 46l-16-5" fill="none" stroke="#26324a" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="37" cy="57" r="4.5" fill="#172033"/>
-          <circle cx="68" cy="57" r="12" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-          <circle cx="68" cy="57" r="6" fill="#22ff88"/>
-          <circle cx="68" cy="57" r="2.4" fill="#ecfdf5"/>
-          <path d="M80 57h13M68 45V31M68 82V69" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-          <path d="M39 80q13-7 27 1" fill="none" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
-          <path d="M18 72h12M74 88h14" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </span>
-    
-            <div>
-              <p class="kurata-label">倉田くんのひと言</p>
-              <p>現金って、誰にも見られずに使えるのが地味にすごいところだと思うんだ。デジタルになると便利な反面、その『見られない自由』をどこまで残すかで揉めてるらしい。僕の右目も常時オンラインだから、気持ちは分かるなあ。</p>
-            </div>
-          </aside>
-        </div>
-      </article>
-    
-
-      <article class="article" data-category="デジタルID・通貨" data-id="25">
-        
-      <figure class="visual" aria-label="デジタルID・通貨を象徴する身分証と通貨のイラスト">
-        <svg viewBox="0 0 600 256" role="img" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="bg-25" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#064e3b"/>
-              <stop offset="1" stop-color="#07111f"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="256" fill="url(#bg-25)"/>
-          <circle cx="126" cy="170" r="9" fill="#6ee7b7" opacity="0.16"/><circle cx="153" cy="197" r="3" fill="#6ee7b7" opacity="0.24"/><circle cx="180" cy="224" r="10" fill="#6ee7b7" opacity="0.32"/><circle cx="207" cy="61" r="4" fill="#6ee7b7" opacity="0.40"/><circle cx="234" cy="88" r="11" fill="#6ee7b7" opacity="0.16"/><circle cx="261" cy="115" r="5" fill="#6ee7b7" opacity="0.24"/><circle cx="288" cy="142" r="12" fill="#6ee7b7" opacity="0.32"/>
-          
-          <rect x="142" y="58" width="316" height="142" rx="22" fill="none" stroke="#6ee7b7" stroke-width="5"/>
-          <circle cx="226" cy="116" r="34" fill="none" stroke="#ecfdf5" stroke-width="5"/>
-          <path d="M192 176c10-25 58-25 68 0M292 98h104M292 132h76M292 166h92" stroke="#ecfdf5" stroke-width="6" stroke-linecap="round"/>
-          <circle cx="468" cy="196" r="38" fill="#6ee7b7"/>
-          <text x="468" y="210" text-anchor="middle" font-size="42" font-weight="700" fill="#052e22">¥</text>
-        
-        </svg>
-        <figcaption>イメージ画像（イラスト）— 実際の報道写真ではありません</figcaption>
-      </figure>
-    
-        <div class="article-main">
-          <div class="meta">
-            <span class="category">デジタルID・通貨</span>
-            <time datetime="2026-12-01">2026年12月1日</time>
-            <span class="source">Reuters</span>
-          </div>
-          <h2>ジャマイカ、ドル連動ステーブルコインの利用にCBDCへの交換を義務付ける法案を準備</h2>
-          
-          <p class="body-text"><strong>要約：ジャマイカが、ドル連動ステーブルコインを国内で使う際に中央銀行デジタル通貨への交換を求める法律を準備している。中央銀行総裁は、ステーブルコインが金融政策への大きな脅威になるとして、法律にCBDCへの「出口」を組み込むと説明した。</strong><br>Reutersは2026年12月1日、ジャマイカがドルに連動するステーブルコインの保有者に、国内で使うか引き出す際に中央銀行デジタル通貨「JAM-DEX」への交換を求める法律を準備していると報じた。ステーブルコインとは、ドルの価値に合わせて価格を保つよう設計されたデジタル通貨のことだ。中央銀行デジタル通貨（CBDC）とは、国の中銀が発行するデジタルのお金のことである。<span class="more-text" id="more-25" hidden>ジャマイカ中央銀行のラングリン総裁が同日に明らかにした。同国議会は最近、仮想資産サービス事業者に関する法律も承認している。JAM-DEXは2022年に導入された、中央銀行が発行するデジタル通貨だ。総裁は、ステーブルコインが金融政策と通貨の交換可能性への大きな脅威になると述べ、法律にCBDCへの「出口」を組み込むと説明した。個人の財布や海外プラットフォームで保有され続けると、不透明な並行通貨制度や「静かなドル化」を招くとの懸念も示された。「静かなドル化」とは、表向きの制度とは別に、実質的にドルの仕組みへ移っていくことを指す。総裁は外国預金の保有自体に問題はないとしつつ、国内金融制度の外に置くべきではないと述べている。</span></p>
-          <button class="read-more" type="button" aria-expanded="false" aria-controls="more-25">続きを読む</button>
-        
-          <p class="original"><a href="https://www.lapost.com/content/jamaica-is-preparing-new-stablecoin-off-ramp-law" target="_blank" rel="noopener noreferrer">元記事を読む</a></p>
-          <aside class="kurata" aria-label="倉田くんのひと言">
-            
-      <span class="face" role="img" aria-label="倉田くんの苦笑い顔">
-        <svg viewBox="0 0 104 104" aria-hidden="true" focusable="false">
-          <circle cx="52" cy="52" r="47" fill="#f4c7a1"/>
-          <path d="M8 48c2-31 22-45 45-45 25 0 42 15 43 42-13-18-25-25-43-25-18 0-32 8-45 28Z" fill="#26324a"/>
-          <path d="M73 18h23v50H84c-8-14-12-31-11-50Z" fill="#64748b" opacity=".9"/>
-          <path d="M28 40l17 6M76 46l-16-5" fill="none" stroke="#26324a" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="37" cy="57" r="4.5" fill="#172033"/>
-          <circle cx="68" cy="57" r="12" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-          <circle cx="68" cy="57" r="6" fill="#22ff88"/>
-          <circle cx="68" cy="57" r="2.4" fill="#ecfdf5"/>
-          <path d="M80 57h13M68 45V31M68 82V69" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-          <path d="M39 80q13-7 27 1" fill="none" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
-          <path d="M18 72h12M74 88h14" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </span>
-    
-            <div>
-              <p class="kurata-label">倉田くんのひと言</p>
-              <p>お金を使う前に一度『国の窓口』を通らないといけないって、便利さと管理の綱引きだね。僕なら手数料がいくらかかるのか、まずそこが気になっちゃうな。</p>
-            </div>
-          </aside>
-        </div>
-      </article>
-    
-
-      <article class="article" data-category="監視" data-id="24">
-        
-      <figure class="visual" aria-label="監視を象徴するカメラと視線のイラスト">
-        <svg viewBox="0 0 600 256" role="img" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="bg-24" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#164e63"/>
-              <stop offset="1" stop-color="#07111f"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="256" fill="url(#bg-24)"/>
-          <circle cx="87" cy="165" r="14" fill="#67e8f9" opacity="0.16"/><circle cx="101" cy="39" r="8" fill="#67e8f9" opacity="0.24"/><circle cx="115" cy="103" r="15" fill="#67e8f9" opacity="0.32"/><circle cx="129" cy="167" r="9" fill="#67e8f9" opacity="0.40"/><circle cx="143" cy="41" r="3" fill="#67e8f9" opacity="0.16"/><circle cx="157" cy="105" r="10" fill="#67e8f9" opacity="0.24"/><circle cx="171" cy="169" r="4" fill="#67e8f9" opacity="0.32"/>
-          
-          <circle cx="300" cy="128" r="72" fill="none" stroke="#67e8f9" stroke-width="5"/>
-          <circle cx="300" cy="128" r="34" fill="#67e8f9" opacity=".9"/>
-          <circle cx="300" cy="128" r="13" fill="#07111f"/>
-          <path d="M92 128 Q300 8 508 128 Q300 248 92 128Z" fill="none" stroke="#e0f2fe" stroke-width="3" opacity=".72"/>
-          <path d="M300 56v-28M300 228v-28M228 128h-28M400 128h-28" stroke="#67e8f9" stroke-width="5" stroke-linecap="round"/>
-        
-        </svg>
-        <figcaption>イメージ画像（イラスト）— 実際の報道写真ではありません</figcaption>
-      </figure>
-    
-        <div class="article-main">
-          <div class="meta">
-            <span class="category">監視</span>
-            <time datetime="2026-12-01">2026年12月1日</time>
-            <span class="source">Reuters</span>
-          </div>
-          <h2>ショッピングモール運営会社、CCTV映像をAI解析して客の動きを再識別へ</h2>
-          
-          <p class="body-text"><strong>要約：モール運営会社URWが、防犯カメラ映像をAIで解析し、客の動きをカメラをまたいで再識別する技術を欧州と米国の65施設に展開する。同社は、顔認証や機微なデータは処理・保存せず、EUの規制に適合しているとしている。</strong><br>Reutersは2026年12月1日、ショッピングモール「ウェストフィールド」の運営会社URWが、防犯カメラ（CCTV）の映像をAIで解析する技術を展開すると報じた。対象は欧州と米国の65施設だ。年間9億回を超える来訪の映像から、年齢や性別、訪れた店といった特徴で客を分類するという。<span class="more-text" id="more-24" hidden>最高経営責任者は、衣服や体形、歩き方をもとに、客がモール内をどう移動したかをカメラをまたいで再識別できると説明した。再識別とは、顔が分からなくても、姿かたちの特徴で「同じ人だ」と結び付けることを指す。同社は、顔認証や機微なデータは処理・保存せず、EUの規制に適合しているとしている。展開は欧州から始まり、2027年前半には米国の2施設で試験が行われる予定だ。初期導入では店舗の賃貸交渉が速まり、新規契約の価格が平均14％上がったとされる。ブランド企業へのデータ販売も新たな収益源になりうると同社は述べている。つまり、防犯カメラの映像が、客の動きを分析して商売に使うデータへと、用途を広げていることになる。</span></p>
-          <button class="read-more" type="button" aria-expanded="false" aria-controls="more-24">続きを読む</button>
-        
-          <p class="original"><a href="https://www.devdiscourse.com/article/international/4014507-mall-operator-westfield-to-use-cctv-data-on-shoppers-to-drive-growth?amp" target="_blank" rel="noopener noreferrer">元記事を読む</a></p>
-          <aside class="kurata" aria-label="倉田くんのひと言">
-            
-      <span class="face" role="img" aria-label="倉田くんの苦笑い顔">
-        <svg viewBox="0 0 104 104" aria-hidden="true" focusable="false">
-          <circle cx="52" cy="52" r="47" fill="#f4c7a1"/>
-          <path d="M8 48c2-31 22-45 45-45 25 0 42 15 43 42-13-18-25-25-43-25-18 0-32 8-45 28Z" fill="#26324a"/>
-          <path d="M73 18h23v50H84c-8-14-12-31-11-50Z" fill="#64748b" opacity=".9"/>
-          <path d="M28 40l17 6M76 46l-16-5" fill="none" stroke="#26324a" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="37" cy="57" r="4.5" fill="#172033"/>
-          <circle cx="68" cy="57" r="12" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-          <circle cx="68" cy="57" r="6" fill="#22ff88"/>
-          <circle cx="68" cy="57" r="2.4" fill="#ecfdf5"/>
-          <path d="M80 57h13M68 45V31M68 82V69" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-          <path d="M39 80q13-7 27 1" fill="none" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
-          <path d="M18 72h12M74 88h14" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </span>
-    
-            <div>
-              <p class="kurata-label">倉田くんのひと言</p>
-              <p>モールをぶらぶらしただけで『あの店とあの店に行った人』って覚えられるの、ちょっと恥ずかしいなあ。僕の寄り道の癖まで家賃の交渉材料になるなんて、油断できないよ。</p>
-            </div>
-          </aside>
-        </div>
-      </article>
-    
-
-      <article class="article" data-category="監視" data-id="23">
-        
-      <figure class="visual" aria-label="監視を象徴するカメラと視線のイラスト">
-        <svg viewBox="0 0 600 256" role="img" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="bg-23" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#164e63"/>
-              <stop offset="1" stop-color="#07111f"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="256" fill="url(#bg-23)"/>
-          <circle cx="84" cy="160" r="13" fill="#67e8f9" opacity="0.16"/><circle cx="97" cy="223" r="7" fill="#67e8f9" opacity="0.24"/><circle cx="110" cy="96" r="14" fill="#67e8f9" opacity="0.32"/><circle cx="123" cy="159" r="8" fill="#67e8f9" opacity="0.40"/><circle cx="136" cy="222" r="15" fill="#67e8f9" opacity="0.16"/><circle cx="149" cy="95" r="9" fill="#67e8f9" opacity="0.24"/><circle cx="162" cy="158" r="3" fill="#67e8f9" opacity="0.32"/>
-          
-          <circle cx="300" cy="128" r="72" fill="none" stroke="#67e8f9" stroke-width="5"/>
-          <circle cx="300" cy="128" r="34" fill="#67e8f9" opacity=".9"/>
-          <circle cx="300" cy="128" r="13" fill="#07111f"/>
-          <path d="M92 128 Q300 8 508 128 Q300 248 92 128Z" fill="none" stroke="#e0f2fe" stroke-width="3" opacity=".72"/>
-          <path d="M300 56v-28M300 228v-28M228 128h-28M400 128h-28" stroke="#67e8f9" stroke-width="5" stroke-linecap="round"/>
-        
-        </svg>
-        <figcaption>イメージ画像（イラスト）— 実際の報道写真ではありません</figcaption>
-      </figure>
-    
-        <div class="article-main">
-          <div class="meta">
-            <span class="category">監視</span>
-            <time datetime="2026-12-01">2026年12月1日</time><span class="date-note">（運用開始は2027年初め予定）</span>
-            <span class="source">AAP（Australian Associated Press）</span>
-          </div>
-          <h2>豪ホームセンター大手、来店客全員の顔を照合する仕組みを全国展開へ</h2>
-          
-          <p class="body-text"><strong>要約：豪ホームセンター大手バニングスが、問題を起こした人物のリストと来店客全員の顔を照合する仕組みを2027年初めから導入する。一致しなかった画像と生体情報は2秒以内に削除され、リストへの掲載期間は再犯がなければ24か月とされる。</strong><br>オーストラリア最大のホームセンター大手バニングスは2026年12月1日、店舗で「深刻な危害」を起こした人物のリストを作成し、2027年初めから来店客と照合すると発表した。専用カメラが客の顔を撮影して生体情報の型に変換し、リストと照らし合わせる仕組みだ。生体情報の型とは、顔の特徴を数値化したもののことだ。<span class="more-text" id="more-23" hidden>一致しなかった画像と生体情報は2秒以内に完全に削除されると同社は説明している。警告が出た場合の画像も、72時間後に削除されるという。リストへの掲載期間は、再犯がなければ24か月とされる。同社は2026年早い時期に、暴力や窃盗から従業員と客を守る限定的な目的での使用を認める審判所の判断を得ている。これは、以前の試行がプライバシー法に違反したとする当局の判断を覆すものだった。一方、専門家からは、少数のリスト対象者のために大勢の客が生体情報を差し出すのは不釣り合いだとの指摘が出ている。同社によれば、2021年7月から2026年6月の暴力・攻撃的行為の28％は、繰り返し問題を起こす人物によるものだった。</span></p>
-          <button class="read-more" type="button" aria-expanded="false" aria-controls="more-23">続きを読む</button>
-        
-          <p class="original"><a href="https://aapnews.aap.com.au/news/bunnings-to-scan-shoppers-with-facial-recognition-tech" target="_blank" rel="noopener noreferrer">元記事を読む</a></p>
-          <aside class="kurata" aria-label="倉田くんのひと言">
-            
-      <span class="face" role="img" aria-label="倉田くんの心配顔">
-        <svg viewBox="0 0 104 104" aria-hidden="true" focusable="false">
-          <circle cx="52" cy="52" r="47" fill="#f4c7a1"/>
-          <path d="M8 48c2-31 22-45 45-45 25 0 42 15 43 42-13-18-25-25-43-25-18 0-32 8-45 28Z" fill="#26324a"/>
-          <path d="M73 18h23v50H84c-8-14-12-31-11-50Z" fill="#64748b" opacity=".9"/>
-          <path d="M28 47l17-7M76 40l-16 7" fill="none" stroke="#26324a" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="37" cy="57" r="4.5" fill="#172033"/>
-          <circle cx="68" cy="57" r="12" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-          <circle cx="68" cy="57" r="6" fill="#22ff88"/>
-          <circle cx="68" cy="57" r="2.4" fill="#ecfdf5"/>
-          <path d="M80 57h13M68 45V31M68 82V69" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-          <path d="M39 83q13-9 27 0" fill="none" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
-          <path d="M18 72h12M74 88h14" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </span>
-    
-            <div>
-              <p class="kurata-label">倉田くんのひと言</p>
-              <p>ホームセンターに入るたび顔チェックされたら、僕は毎回『怪しい学生』として止められそうで心配だよ。悪いことをしてなくても見られてる感じは、やっぱり落ち着かないなあ。</p>
-            </div>
-          </aside>
-        </div>
-      </article>
-    
-
-      <article class="article" data-category="脳・身体" data-id="15">
-        
-      <figure class="visual" aria-label="脳・身体を象徴する脳と身体のイラスト">
-        <svg viewBox="0 0 600 256" role="img" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="bg-15" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#831843"/>
-              <stop offset="1" stop-color="#07111f"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="256" fill="url(#bg-15)"/>
-          <circle cx="288" cy="180" r="11" fill="#f9a8d4" opacity="0.16"/><circle cx="369" cy="171" r="5" fill="#f9a8d4" opacity="0.24"/><circle cx="450" cy="162" r="12" fill="#f9a8d4" opacity="0.32"/><circle cx="531" cy="153" r="6" fill="#f9a8d4" opacity="0.40"/><circle cx="102" cy="144" r="13" fill="#f9a8d4" opacity="0.16"/><circle cx="183" cy="135" r="7" fill="#f9a8d4" opacity="0.24"/><circle cx="264" cy="126" r="14" fill="#f9a8d4" opacity="0.32"/>
-          
-          <path d="M300 48c-24-24-78-18-94 14-34 4-52 42-34 68-18 30 2 68 34 74 14 30 66 38 94 12 28 26 80 18 94-12 32-6 52-44 34-74 18-26 0-64-34-68-16-32-70-38-94-14Z" fill="none" stroke="#f9a8d4" stroke-width="5"/>
-          <path d="M300 54v154M244 92c28 18 18 42-8 56M356 92c-28 18-18 42 8 56M248 174c24-14 42-8 52 12M352 174c-24-14-42-8-52 12" fill="none" stroke="#fdf2f8" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="300" cy="132" r="13" fill="#f9a8d4"/>
-        
-        </svg>
-        <figcaption>イメージ画像（イラスト）— 実際の報道写真ではありません</figcaption>
-      </figure>
-    
-        <div class="article-main">
-          <div class="meta">
-            <span class="category">脳・身体</span>
-            <time datetime="2026-11-26">2026年11月26日</time><span class="date-note">（Neuralinkの発表は2026-11-25）</span>
-            <span class="source">Engadget</span>
-          </div>
-          <h2>Neuralink、脳インプラントの初の本格臨床試験（ピボタル試験）でFDA承認を取得</h2>
-          
-          <p class="body-text"><strong>要約：Neuralinkが、脳インプラントの本格的な臨床試験を米国で始める承認をFDAから得た。対象はALSによる重度のまひがある成人で、思考だけでデジタル機器を操作できるかを検証する。</strong><br>Neuralinkは2026年11月25日、脳に埋め込むタイプのブレイン・コンピュータ・インターフェース（BCI）について、米国で初となるピボタル試験「LINK」を始める承認を、FDAから得たと発表した。BCIとは、脳の信号を読み取って機械を操作する技術のことだ。FDAは、米国の医薬品や医療機器などを審査する機関である。<span class="more-text" id="more-15" hidden>ピボタル試験とは、製品として販売する承認を得るための、本格的な臨床試験のことだ。対象は、ALS（筋萎縮性側索硬化症）によって重度のまひがある成人で、思考だけでデジタル機器を操作できるかを検証する。これまでに、米国、カナダ、英国の初期試験で30人を超える人が、同社の「N1」インプラント（埋め込み装置）を受けている。参加者の募集も始まっている。BCIが「実験」の段階から「医療製品」へ移っていく転換点となる動きだ。脳信号という最も私的なデータの収集・保存・利用範囲について、医療目的の同意の枠を超えた取り決めはまだ整っていない点が、長期的な論点になる。</span></p>
-          <button class="read-more" type="button" aria-expanded="false" aria-controls="more-15">続きを読む</button>
-        
-          <p class="original"><a href="https://www.engadget.com/2329008/neuralink-receives-fda-approval-for-brain-implant-trial-in-als-patients/" target="_blank" rel="noopener noreferrer">元記事を読む</a></p>
-          <aside class="kurata" aria-label="倉田くんのひと言">
-            
-      <span class="face" role="img" aria-label="倉田くんの感心顔">
-        <svg viewBox="0 0 104 104" aria-hidden="true" focusable="false">
-          <circle cx="52" cy="52" r="47" fill="#f4c7a1"/>
-          <path d="M8 48c2-31 22-45 45-45 25 0 42 15 43 42-13-18-25-25-43-25-18 0-32 8-45 28Z" fill="#26324a"/>
-          <path d="M73 18h23v50H84c-8-14-12-31-11-50Z" fill="#64748b" opacity=".9"/>
-          <path d="M28 39q9-6 18 0M58 39q9-6 18 0" fill="none" stroke="#26324a" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="37" cy="57" r="4.5" fill="#172033"/>
-          <circle cx="68" cy="57" r="12" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-          <circle cx="68" cy="57" r="6" fill="#22ff88"/>
-          <circle cx="68" cy="57" r="2.4" fill="#ecfdf5"/>
-          <path d="M80 57h13M68 45V31M68 82V69" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-          <path d="M39 76q13 12 27 0" fill="none" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
-          <path d="M18 72h12M74 88h14" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </span>
-    
-            <div>
-              <p class="kurata-label">倉田くんのひと言</p>
-              <p>考えただけで機械が動くって、僕の体みたいな話が『実験』から『治療』に格上げされつつあるんだね。サイボーグの先輩として、ちょっと誇らしいかも。</p>
-            </div>
-          </aside>
-        </div>
-      </article>
-    
-
-      <article class="article" data-category="監視" data-id="3">
-        
-      <figure class="visual" aria-label="監視を象徴するカメラと視線のイラスト">
-        <svg viewBox="0 0 600 256" role="img" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="bg-3" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#164e63"/>
-              <stop offset="1" stop-color="#07111f"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="256" fill="url(#bg-3)"/>
-          <circle cx="444" cy="100" r="15" fill="#67e8f9" opacity="0.16"/><circle cx="407" cy="113" r="9" fill="#67e8f9" opacity="0.24"/><circle cx="370" cy="126" r="3" fill="#67e8f9" opacity="0.32"/><circle cx="333" cy="139" r="10" fill="#67e8f9" opacity="0.40"/><circle cx="296" cy="152" r="4" fill="#67e8f9" opacity="0.16"/><circle cx="259" cy="165" r="11" fill="#67e8f9" opacity="0.24"/><circle cx="222" cy="178" r="5" fill="#67e8f9" opacity="0.32"/>
-          
-          <circle cx="300" cy="128" r="72" fill="none" stroke="#67e8f9" stroke-width="5"/>
-          <circle cx="300" cy="128" r="34" fill="#67e8f9" opacity=".9"/>
-          <circle cx="300" cy="128" r="13" fill="#07111f"/>
-          <path d="M92 128 Q300 8 508 128 Q300 248 92 128Z" fill="none" stroke="#e0f2fe" stroke-width="3" opacity=".72"/>
-          <path d="M300 56v-28M300 228v-28M228 128h-28M400 128h-28" stroke="#67e8f9" stroke-width="5" stroke-linecap="round"/>
-        
-        </svg>
-        <figcaption>イメージ画像（イラスト）— 実際の報道写真ではありません</figcaption>
-      </figure>
-    
-        <div class="article-main">
-          <div class="meta">
-            <span class="category">監視</span>
-            <time datetime="2026-11-20">2026年11月20日</time>
-            <span class="source">Engineering and Technology Magazine（IET）</span>
-          </div>
-          <h2>ロンドン警視庁、警察官のスマホで顔認証照合を行う「OIFR」を試験導入</h2>
-          
-          <p class="body-text"><strong>要約：ロンドン警視庁が、警察官のスマートフォンで顔写真を撮り留置画像データベースと照合する仕組みの試験運用を始めた。試験は6か月間で、訓練を受けた100人の警察官がロンドンのパトロールと留置施設で使用する。</strong><br>ロンドン警視庁は、警察官のスマートフォンで顔写真を撮影し、留置画像データベースと照合できる仕組み「OIFR」の試験運用を始めた。OIFRは「Operator Initiated Facial Recognition」の略で、警察官がその場で照合を開始するタイプの顔認証を指す。留置画像データベースとは、逮捕時などに撮影された顔写真を集めたものだ。<span class="more-text" id="more-3" hidden>試験は6か月間で、訓練を受けた100人の警察官が使用する。使用する場所は、ウェストミンスターのパトロールと、ブリクストン、クロイドンの留置施設だ。対象は、身元確認を拒む人物や、指名手配中の人、行方不明者などに限られると説明されている。これまでの顔認証は固定カメラや専用車両が中心だったが、この仕組みでは個々の警察官の携帯端末が照合の入口になる。その分、照合が行われる場面はあらゆる職務質問の場面に広がりうる。対象が本当に限定されるかどうかは、利用記録を後から検証できるかどうかにかかっている。</span></p>
-          <button class="read-more" type="button" aria-expanded="false" aria-controls="more-3">続きを読む</button>
-        
-          <p class="original"><a href="https://eandt.theiet.org/2026/11/20/met-expands-use-facial-recognition-technology-officers-smartphones" target="_blank" rel="noopener noreferrer">元記事を読む</a></p>
-          <aside class="kurata" aria-label="倉田くんのひと言">
-            
-      <span class="face" role="img" aria-label="倉田くんの心配顔">
-        <svg viewBox="0 0 104 104" aria-hidden="true" focusable="false">
-          <circle cx="52" cy="52" r="47" fill="#f4c7a1"/>
-          <path d="M8 48c2-31 22-45 45-45 25 0 42 15 43 42-13-18-25-25-43-25-18 0-32 8-45 28Z" fill="#26324a"/>
-          <path d="M73 18h23v50H84c-8-14-12-31-11-50Z" fill="#64748b" opacity=".9"/>
-          <path d="M28 47l17-7M76 40l-16 7" fill="none" stroke="#26324a" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="37" cy="57" r="4.5" fill="#172033"/>
-          <circle cx="68" cy="57" r="12" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-          <circle cx="68" cy="57" r="6" fill="#22ff88"/>
-          <circle cx="68" cy="57" r="2.4" fill="#ecfdf5"/>
-          <path d="M80 57h13M68 45V31M68 82V69" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-          <path d="M39 83q13-9 27 0" fill="none" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
-          <path d="M18 72h12M74 88h14" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </span>
-    
-            <div>
-              <p class="kurata-label">倉田くんのひと言</p>
-              <p>警察官のスマホでその場で顔チェックかあ。職務質問のハードルが下がりすぎると、僕みたいな見た目の学生は毎回止められそうで心配だよ。</p>
-            </div>
-          </aside>
-        </div>
-      </article>
-    
-
-      <article class="article" data-category="監視" data-id="1">
-        
-      <figure class="visual" aria-label="監視を象徴するカメラと視線のイラスト">
-        <svg viewBox="0 0 600 256" role="img" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="bg-1" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#164e63"/>
-              <stop offset="1" stop-color="#07111f"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="256" fill="url(#bg-1)"/>
-          <circle cx="438" cy="90" r="13" fill="#67e8f9" opacity="0.16"/><circle cx="399" cy="101" r="7" fill="#67e8f9" opacity="0.24"/><circle cx="360" cy="112" r="14" fill="#67e8f9" opacity="0.32"/><circle cx="321" cy="123" r="8" fill="#67e8f9" opacity="0.40"/><circle cx="282" cy="134" r="15" fill="#67e8f9" opacity="0.16"/><circle cx="243" cy="145" r="9" fill="#67e8f9" opacity="0.24"/><circle cx="204" cy="156" r="3" fill="#67e8f9" opacity="0.32"/>
-          
-          <circle cx="300" cy="128" r="72" fill="none" stroke="#67e8f9" stroke-width="5"/>
-          <circle cx="300" cy="128" r="34" fill="#67e8f9" opacity=".9"/>
-          <circle cx="300" cy="128" r="13" fill="#07111f"/>
-          <path d="M92 128 Q300 8 508 128 Q300 248 92 128Z" fill="none" stroke="#e0f2fe" stroke-width="3" opacity=".72"/>
-          <path d="M300 56v-28M300 228v-28M228 128h-28M400 128h-28" stroke="#67e8f9" stroke-width="5" stroke-linecap="round"/>
-        
-        </svg>
-        <figcaption>イメージ画像（イラスト）— 実際の報道写真ではありません</figcaption>
-      </figure>
-    
-        <div class="article-main">
-          <div class="meta">
-            <span class="category">監視</span>
-            <time datetime="2026-11-16">2026年11月16日</time>
-            <span class="source">AFP通信（TechXplore掲載）</span>
-          </div>
-          <h2>香港、AI顔認証をCCTV網全体に展開——「SmartView」で公共空間監視を本格化</h2>
-          
-          <p class="body-text"><strong>要約：香港警察が、監視カメラシステム「SmartView」にAI顔認証機能を本格導入し、カメラは2028年までに6万台へ増やされる計画だ。警察によれば、2024年以降に設置された約5,000台のカメラが、約2,200件の事件解決と2,800人を超える逮捕につながったという。</strong><br>香港警察は2026年11月16日、監視カメラシステム「SmartView」にAI顔認証機能を本格導入したと発表した。SmartViewは、市内に設置された防犯カメラの映像を集めて管理する仕組みで、そこに顔認証が組み合わされた。顔認証とは、カメラに映った顔の特徴をあらかじめ登録されたデータと照らし合わせ、その人が誰かを機械が判別する技術である。<span class="more-text" id="more-1" hidden>警察によれば、2024年以降、市内には約5,000台のCCTV（防犯カメラ）が設置されてきた。警察は、このカメラ網が約2,200件の事件解決と2,800人を超える逮捕につながったと説明している。立法会（香港の議会）に提出された文書によれば、カメラは2028年までに60,000台まで増やされる計画で、現在のおよそ12倍の規模になる。増設されたカメラは、群衆の監視や車のナンバープレートの読み取り、容疑者の追跡などに使われることが想定されている。顔の照合が一部の拠点ではなく都市全体のカメラ網に常時組み込まれると、街を歩く人の顔が日常的にチェックされる仕組みになる。導入の目的は治安維持だが、照合の対象範囲が容疑者から群衆一般へ広がるかどうかは、制度の変更ではなく運用の変更だけでも進みうる点が論点となる。</span></p>
-          <button class="read-more" type="button" aria-expanded="false" aria-controls="more-1">続きを読む</button>
-        
-          <p class="original"><a href="https://techxplore.com/news/2026-11-hong-kong-ai-facial-recognition.html" target="_blank" rel="noopener noreferrer">元記事を読む</a></p>
-          <aside class="kurata" aria-label="倉田くんのひと言">
-            
-      <span class="face" role="img" aria-label="倉田くんの驚き顔">
-        <svg viewBox="0 0 104 104" aria-hidden="true" focusable="false">
-          <circle cx="52" cy="52" r="47" fill="#f4c7a1"/>
-          <path d="M8 48c2-31 22-45 45-45 25 0 42 15 43 42-13-18-25-25-43-25-18 0-32 8-45 28Z" fill="#26324a"/>
-          <path d="M73 18h23v50H84c-8-14-12-31-11-50Z" fill="#64748b" opacity=".9"/>
-          <path d="M28 37q9-7 18 0M58 37q9-7 18 0" fill="none" stroke="#26324a" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="37" cy="57" r="4.5" fill="#172033"/>
-          <circle cx="68" cy="57" r="12" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-          <circle cx="68" cy="57" r="6" fill="#22ff88"/>
-          <circle cx="68" cy="57" r="2.4" fill="#ecfdf5"/>
-          <path d="M80 57h13M68 45V31M68 82V69" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-          <rect x="46" y="75" width="13" height="14" rx="6" fill="#7c2d12"/>
-          <path d="M18 72h12M74 88h14" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </span>
-    
-            <div>
-              <p class="kurata-label">倉田くんのひと言</p>
-              <p>街のカメラが6万台って、もう『見られてるかも』じゃなくて『常に見られてます』だよね。僕の右目が街全体に増殖したみたいで、正直ちょっと落ち着かないなあ。</p>
-            </div>
-          </aside>
-        </div>
-      </article>
-    
-
-      <article class="article" data-category="脳・身体" data-id="17">
-        
-      <figure class="visual" aria-label="脳・身体を象徴する脳と身体のイラスト">
-        <svg viewBox="0 0 600 256" role="img" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="bg-17" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#831843"/>
-              <stop offset="1" stop-color="#07111f"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="256" fill="url(#bg-17)"/>
-          <circle cx="294" cy="190" r="13" fill="#f9a8d4" opacity="0.16"/><circle cx="377" cy="183" r="7" fill="#f9a8d4" opacity="0.24"/><circle cx="460" cy="176" r="14" fill="#f9a8d4" opacity="0.32"/><circle cx="543" cy="169" r="8" fill="#f9a8d4" opacity="0.40"/><circle cx="116" cy="162" r="15" fill="#f9a8d4" opacity="0.16"/><circle cx="199" cy="155" r="9" fill="#f9a8d4" opacity="0.24"/><circle cx="282" cy="148" r="3" fill="#f9a8d4" opacity="0.32"/>
-          
-          <path d="M300 48c-24-24-78-18-94 14-34 4-52 42-34 68-18 30 2 68 34 74 14 30 66 38 94 12 28 26 80 18 94-12 32-6 52-44 34-74 18-26 0-64-34-68-16-32-70-38-94-14Z" fill="none" stroke="#f9a8d4" stroke-width="5"/>
-          <path d="M300 54v154M244 92c28 18 18 42-8 56M356 92c-28 18-18 42 8 56M248 174c24-14 42-8 52 12M352 174c-24-14-42-8-52 12" fill="none" stroke="#fdf2f8" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="300" cy="132" r="13" fill="#f9a8d4"/>
-        
-        </svg>
-        <figcaption>イメージ画像（イラスト）— 実際の報道写真ではありません</figcaption>
-      </figure>
-    
-        <div class="article-main">
-          <div class="meta">
-            <span class="category">脳・身体</span>
-            <time datetime="2026-11-06">2026年11月6日</time>
-            <span class="source">Nature（査読論文）</span>
-          </div>
-          <h2>体内で直接遺伝子を書き換える塩基編集、霊長類で長期効果を確認——初のヒト試験も進行中</h2>
-          
-          <p class="body-text"><strong>要約：体内で直接遺伝子を書き換える塩基編集で、霊長類において標的タンパク質の減少効果が3年間続くことが確認された。1回の投与で標的タンパク質が90％を超えて減り、その効果は3年間続いたという。</strong><br>Mizoguchiらの研究チームは、脂質（血液中の脂肪分）の代謝に関わる「ANGPTL3」という遺伝子を、体の中で直接書き換える手法について、霊長類（サル類）での成果を学術誌「Nature」に発表した。使われたのは「塩基編集」という、遺伝子の文字を1文字単位で書き換える技術だ。体外で細胞を取り出して編集してから戻す従来のやり方と違い、体内で直接編集する点が新しい。<span class="more-text" id="more-17" hidden>1回の投与で、標的となるタンパク質が90％を超えて減ったという。その効果は3年間続いたとされる。すでに、人間を対象とする初めての臨床試験も進められている。体内で直接、しかも元に戻せない形で遺伝子を書き換える技術が、治療として実用化に近づいている。治療として定着するにつれ、適用範囲をどこまで広げるのか（予防や、それ以外の目的への応用を認めるのか）の線引きが、制度の課題になる。あわせて、治療を受けられるかどうかで格差が生じる点も、構造的な論点として挙げられている。</span></p>
-          <button class="read-more" type="button" aria-expanded="false" aria-controls="more-17">続きを読む</button>
-        
-          <p class="original"><a href="https://doi.org/10.1038/s41586-026-11233-9" target="_blank" rel="noopener noreferrer">元記事を読む</a></p>
-          <aside class="kurata" aria-label="倉田くんのひと言">
-            
-      <span class="face" role="img" aria-label="倉田くんの感心顔">
-        <svg viewBox="0 0 104 104" aria-hidden="true" focusable="false">
-          <circle cx="52" cy="52" r="47" fill="#f4c7a1"/>
-          <path d="M8 48c2-31 22-45 45-45 25 0 42 15 43 42-13-18-25-25-43-25-18 0-32 8-45 28Z" fill="#26324a"/>
-          <path d="M73 18h23v50H84c-8-14-12-31-11-50Z" fill="#64748b" opacity=".9"/>
-          <path d="M28 39q9-6 18 0M58 39q9-6 18 0" fill="none" stroke="#26324a" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="37" cy="57" r="4.5" fill="#172033"/>
-          <circle cx="68" cy="57" r="12" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-          <circle cx="68" cy="57" r="6" fill="#22ff88"/>
-          <circle cx="68" cy="57" r="2.4" fill="#ecfdf5"/>
-          <path d="M80 57h13M68 45V31M68 82V69" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-          <path d="M39 76q13 12 27 0" fill="none" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
-          <path d="M18 72h12M74 88h14" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </span>
-    
-            <div>
-              <p class="kurata-label">倉田くんのひと言</p>
-              <p>体の中で直接遺伝子を書き換えて、効果が3年続くって。体の『書き換え』は僕の専門分野（？）だけど、人間の体もアップデートできる時代になってきたんだなあ。</p>
-            </div>
-          </aside>
-        </div>
-      </article>
-    
-
-      <article class="article" data-category="監視" data-id="2">
-        
-      <figure class="visual" aria-label="監視を象徴するカメラと視線のイラスト">
-        <svg viewBox="0 0 600 256" role="img" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="bg-2" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#164e63"/>
-              <stop offset="1" stop-color="#07111f"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="256" fill="url(#bg-2)"/>
-          <circle cx="441" cy="95" r="14" fill="#67e8f9" opacity="0.16"/><circle cx="403" cy="107" r="8" fill="#67e8f9" opacity="0.24"/><circle cx="365" cy="119" r="15" fill="#67e8f9" opacity="0.32"/><circle cx="327" cy="131" r="9" fill="#67e8f9" opacity="0.40"/><circle cx="289" cy="143" r="3" fill="#67e8f9" opacity="0.16"/><circle cx="251" cy="155" r="10" fill="#67e8f9" opacity="0.24"/><circle cx="213" cy="167" r="4" fill="#67e8f9" opacity="0.32"/>
-          
-          <circle cx="300" cy="128" r="72" fill="none" stroke="#67e8f9" stroke-width="5"/>
-          <circle cx="300" cy="128" r="34" fill="#67e8f9" opacity=".9"/>
-          <circle cx="300" cy="128" r="13" fill="#07111f"/>
-          <path d="M92 128 Q300 8 508 128 Q300 248 92 128Z" fill="none" stroke="#e0f2fe" stroke-width="3" opacity=".72"/>
-          <path d="M300 56v-28M300 228v-28M228 128h-28M400 128h-28" stroke="#67e8f9" stroke-width="5" stroke-linecap="round"/>
-        
-        </svg>
-        <figcaption>イメージ画像（イラスト）— 実際の報道写真ではありません</figcaption>
-      </figure>
-    
-        <div class="article-main">
-          <div class="meta">
-            <span class="category">監視</span>
-            <time datetime="2026-11-04">2026年11月4日</time><span class="date-note">（発表日。議会書面回答は2026-11-19・2026-12-01）</span>
-            <span class="source">英国政府発表／英国議会・内務省書面回答</span>
-          </div>
-          <h2>英国、警察の顔認証に専用法と独立監視機関を新設——ライブ顔認証バンは3倍に</h2>
-          
-          <p class="body-text"><strong>要約：英国政府が、警察の顔認証に専用の法的枠組みと独立した監視機関を設け、ライブ顔認証バンを3倍に増やすと発表した。あわせて、イングランドとウェールズでライブ顔認証バンを3倍に増やすため、1,100万ポンドが投じられる。</strong><br>英国内務省は2026年11月4日、警察による顔認証技術の使用について、専用の法的枠組みと独立した規制・監視機関を設けると発表した。顔認証の使い方を一般の法律まかせにせず、専用のルールと、警察から独立して見張る機関を用意するという内容だ。あわせて、イングランドとウェールズでライブ顔認証バンを3倍に増やすため、1,100万ポンドを投じるという。<span class="more-text" id="more-2" hidden>ライブ顔認証バンとは、街頭で通行人の顔をその場でデータベースと照合する専用車両のことだ。ロンドンのクロイドン地区で行われた常設型のライブ顔認証の試行では、173件の逮捕と、犯罪の10.5％減少が報告されている。政府は2026年春の白書（政策の方向性を示す公式文書）の公表と、2026年末までの法案提出を目指している。専用のルールを作ることは、使い方に歯止めをかける意味を持つ。一方で、顔認証による公道での本人確認が、例外的な捜査手法から、制度に組み込まれた通常業務へと位置づけられていく動きでもある。監視機関がどれだけ独立しているか、照合に使うデータベースの範囲がどこまでかが、実際の歯止めの強さを左右することになる。</span></p>
-          <button class="read-more" type="button" aria-expanded="false" aria-controls="more-2">続きを読む</button>
-        
-          <p class="original"><a href="https://questions-statements.parliament.uk/written-questions/detail/2026-11-23/45485" target="_blank" rel="noopener noreferrer">元記事を読む</a></p>
-          <aside class="kurata" aria-label="倉田くんのひと言">
-            
-      <span class="face" role="img" aria-label="倉田くんの感心顔">
-        <svg viewBox="0 0 104 104" aria-hidden="true" focusable="false">
-          <circle cx="52" cy="52" r="47" fill="#f4c7a1"/>
-          <path d="M8 48c2-31 22-45 45-45 25 0 42 15 43 42-13-18-25-25-43-25-18 0-32 8-45 28Z" fill="#26324a"/>
-          <path d="M73 18h23v50H84c-8-14-12-31-11-50Z" fill="#64748b" opacity=".9"/>
-          <path d="M28 39q9-6 18 0M58 39q9-6 18 0" fill="none" stroke="#26324a" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="37" cy="57" r="4.5" fill="#172033"/>
-          <circle cx="68" cy="57" r="12" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-          <circle cx="68" cy="57" r="6" fill="#22ff88"/>
-          <circle cx="68" cy="57" r="2.4" fill="#ecfdf5"/>
-          <path d="M80 57h13M68 45V31M68 82V69" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-          <path d="M39 76q13 12 27 0" fill="none" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
-          <path d="M18 72h12M74 88h14" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </span>
-    
-            <div>
-              <p class="kurata-label">倉田くんのひと言</p>
-              <p>カメラを増やすだけじゃなくて、見張る側を見張る役所まで作るんだ。仕組みにブレーキもセットで付ける感じ、ちょっと感心しちゃった。</p>
-            </div>
-          </aside>
-        </div>
-      </article>
-    
-
-      <article class="article" data-category="脳・身体" data-id="18">
-        
-      <figure class="visual" aria-label="脳・身体を象徴する脳と身体のイラスト">
-        <svg viewBox="0 0 600 256" role="img" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="bg-18" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#831843"/>
-              <stop offset="1" stop-color="#07111f"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="256" fill="url(#bg-18)"/>
-          <circle cx="297" cy="195" r="14" fill="#f9a8d4" opacity="0.16"/><circle cx="381" cy="189" r="8" fill="#f9a8d4" opacity="0.24"/><circle cx="465" cy="183" r="15" fill="#f9a8d4" opacity="0.32"/><circle cx="549" cy="177" r="9" fill="#f9a8d4" opacity="0.40"/><circle cx="123" cy="171" r="3" fill="#f9a8d4" opacity="0.16"/><circle cx="207" cy="165" r="10" fill="#f9a8d4" opacity="0.24"/><circle cx="291" cy="159" r="4" fill="#f9a8d4" opacity="0.32"/>
-          
-          <path d="M300 48c-24-24-78-18-94 14-34 4-52 42-34 68-18 30 2 68 34 74 14 30 66 38 94 12 28 26 80 18 94-12 32-6 52-44 34-74 18-26 0-64-34-68-16-32-70-38-94-14Z" fill="none" stroke="#f9a8d4" stroke-width="5"/>
-          <path d="M300 54v154M244 92c28 18 18 42-8 56M356 92c-28 18-18 42 8 56M248 174c24-14 42-8 52 12M352 174c-24-14-42-8-52 12" fill="none" stroke="#fdf2f8" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="300" cy="132" r="13" fill="#f9a8d4"/>
-        
-        </svg>
-        <figcaption>イメージ画像（イラスト）— 実際の報道写真ではありません</figcaption>
-      </figure>
-    
-        <div class="article-main">
-          <div class="meta">
-            <span class="category">脳・身体</span>
-            <time datetime="2026-10-27">2026年10月27日</time>
-            <span class="source">Nature（ニュース）</span>
-          </div>
-          <h2>遺伝子編集治療の治験で少年が死亡——免疫反応による重篤な有害事象</h2>
-          
-          <p class="body-text"><strong>要約：中国の遺伝子編集治療の臨床試験で、投与を受けた少年が免疫反応による重篤な有害事象で死亡した。死因は、身体を守る仕組みが過剰に働く壊滅的な免疫反応とされる。</strong><br>学術誌「Nature」の報道によれば、中国のHuidaGene Therapeuticsが開発した遺伝子編集治療の臨床試験（治験）で、投与を受けた少年が死亡した。対象は、デュシェンヌ型筋ジストロフィー（筋肉が徐々に弱っていく病気）向けの治療だった。死因は、壊滅的な免疫反応（身体を守る仕組みが過剰に働いてしまう反応）とされる。<span class="more-text" id="more-18" hidden>治療の効果も限定的だったという。これに関連して、中国では別の遺伝子編集の治験で子どもが死亡した研究者が解雇される事例も、2026年11月に報じられている。身体に元に戻せない変更を加える技術では、効果がはっきりしない一方で、リスクの負担は治療を受ける側に偏りやすい。開発する側には開発を急ぐ動機があり、リスクを負うのは被験者側だという非対称さが、こうした技術にはつきまとう。治験の管理体制や情報の公開が不十分なまま開発競争が先行することの危うさを示す事例だ。</span></p>
-          <button class="read-more" type="button" aria-expanded="false" aria-controls="more-18">続きを読む</button>
-        
-          <p class="original"><a href="https://doi.org/10.1038/d41586-026-03449-6" target="_blank" rel="noopener noreferrer">元記事を読む</a></p>
-          <aside class="kurata" aria-label="倉田くんのひと言">
-            
-      <span class="face" role="img" aria-label="倉田くんの心配顔">
-        <svg viewBox="0 0 104 104" aria-hidden="true" focusable="false">
-          <circle cx="52" cy="52" r="47" fill="#f4c7a1"/>
-          <path d="M8 48c2-31 22-45 45-45 25 0 42 15 43 42-13-18-25-25-43-25-18 0-32 8-45 28Z" fill="#26324a"/>
-          <path d="M73 18h23v50H84c-8-14-12-31-11-50Z" fill="#64748b" opacity=".9"/>
-          <path d="M28 47l17-7M76 40l-16 7" fill="none" stroke="#26324a" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="37" cy="57" r="4.5" fill="#172033"/>
-          <circle cx="68" cy="57" r="12" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-          <circle cx="68" cy="57" r="6" fill="#22ff88"/>
-          <circle cx="68" cy="57" r="2.4" fill="#ecfdf5"/>
-          <path d="M80 57h13M68 45V31M68 82V69" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-          <path d="M39 83q13-9 27 0" fill="none" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
-          <path d="M18 72h12M74 88h14" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </span>
-    
-            <div>
-              <p class="kurata-label">倉田くんのひと言</p>
-              <p>新しい治療に希望がある分、こういう事故のニュースは重いよ。技術の速さに安全確認が追いついてない感じがして、体をいじる側の人間として他人事じゃないな。</p>
-            </div>
-          </aside>
-        </div>
-      </article>
-    
-
-      <article class="article" data-category="スコアリング" data-id="12">
-        
-      <figure class="visual" aria-label="スコアリングを象徴する評価と数値のイラスト">
-        <svg viewBox="0 0 600 256" role="img" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="bg-12" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#78350f"/>
-              <stop offset="1" stop-color="#07111f"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="256" fill="url(#bg-12)"/>
-          <circle cx="288" cy="40" r="5" fill="#fbbf24" opacity="0.16"/><circle cx="369" cy="41" r="12" fill="#fbbf24" opacity="0.24"/><circle cx="450" cy="42" r="6" fill="#fbbf24" opacity="0.32"/><circle cx="531" cy="43" r="13" fill="#fbbf24" opacity="0.40"/><circle cx="102" cy="44" r="7" fill="#fbbf24" opacity="0.16"/><circle cx="183" cy="45" r="14" fill="#fbbf24" opacity="0.24"/><circle cx="264" cy="46" r="8" fill="#fbbf24" opacity="0.32"/>
-          
-          <path d="M118 210V92M218 210V62M318 210V126M418 210V44" stroke="#fbbf24" stroke-width="34" stroke-linecap="round"/>
-          <path d="M76 210h448" stroke="#fef3c7" stroke-width="5" stroke-linecap="round"/>
-          <path d="M118 92l100-30 100 64 100-82" fill="none" stroke="#fff7ed" stroke-width="5" stroke-linejoin="round"/>
-          <circle cx="418" cy="44" r="12" fill="#fff7ed"/>
-        
-        </svg>
-        <figcaption>イメージ画像（イラスト）— 実際の報道写真ではありません</figcaption>
-      </figure>
-    
-        <div class="article-main">
-          <div class="meta">
-            <span class="category">スコアリング</span>
-            <time datetime="2026-09-30">2026年9月30日</time>
-            <span class="source">カリフォルニア州上院議員事務所（公式発表）</span>
-          </div>
-          <h2>カリフォルニア州、「ロボ・ボス禁止法」を制定——AIだけの判断による解雇・懲戒を禁止、感情推論型の職場監視も制限</h2>
-          
-          <p class="body-text"><strong>要約：カリフォルニア州が、AIだけの判断による解雇や懲戒を禁じる「ロボ・ボス禁止法」を制定した。あわせて人間による監督と検証、労働者への事前通知が義務付けられ、2027年7月1日から施行される。</strong><br>カリフォルニア州のニューサム知事は2026年9月30日、「No Robo Bosses Act of 2026（SB 947）」という法律に署名した。この法律は、雇用主（会社側）が自動意思決定システムだけに頼って労働者を解雇したり懲戒したりすることを禁じるものだ。自動意思決定システム（ADS）とは、人に代わって判断を行うAIなどの仕組みのことで、懲戒とは職場での罰にあたる処分のことだ。<span class="more-text" id="more-12" hidden>あわせて、人間による監督と検証を行うこと、労働者へ事前に知らせることが義務付けられる。この法律は2027年7月1日から施行される。同じ日に署名された別の法律AB 1883は、従業員の感情の状態を推し量ったり、神経データ（脳や神経に関するデータ）を集めたりするAIによる職場監視を制限するものだ。AB 1883は2027年1月1日から施行される。2つの法律に共通するのは、「最後は人間が確認する」という歯止めを、AIによる労働者の評価や監視に組み込む点だ。AIによる評価や選別が、法律で規制しなければならないほど職場に広がっていることの裏返しともいえる。</span></p>
-          <button class="read-more" type="button" aria-expanded="false" aria-controls="more-12">続きを読む</button>
-        
-          <p class="original"><a href="https://sd05.senate.ca.gov/news/newsom-signs-mcnerneys-no-robo-bosses-act-2026-requiring-human-oversight-ai-workplace" target="_blank" rel="noopener noreferrer">元記事を読む</a></p>
-          <aside class="kurata" aria-label="倉田くんのひと言">
-            
-      <span class="face" role="img" aria-label="倉田くんのにやり顔">
-        <svg viewBox="0 0 104 104" aria-hidden="true" focusable="false">
-          <circle cx="52" cy="52" r="47" fill="#f4c7a1"/>
-          <path d="M8 48c2-31 22-45 45-45 25 0 42 15 43 42-13-18-25-25-43-25-18 0-32 8-45 28Z" fill="#26324a"/>
-          <path d="M73 18h23v50H84c-8-14-12-31-11-50Z" fill="#64748b" opacity=".9"/>
-          <path d="M28 42l17 4M76 40l-16 7" fill="none" stroke="#26324a" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="37" cy="57" r="4.5" fill="#172033"/>
-          <circle cx="68" cy="57" r="12" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-          <circle cx="68" cy="57" r="6" fill="#22ff88"/>
-          <circle cx="68" cy="57" r="2.4" fill="#ecfdf5"/>
-          <path d="M80 57h13M68 45V31M68 82V69" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-          <path d="M38 78q17 10 31-4" fill="none" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
-          <path d="M18 72h12M74 88h14" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </span>
-    
-            <div>
-              <p class="kurata-label">倉田くんのひと言</p>
-              <p>クビの通告は、さすがにロボットじゃなくて人間から言われたいよね。『最後は人間が確認』って当たり前みたいで、法律にしないと守られないのが今っぽいなあ。</p>
-            </div>
-          </aside>
-        </div>
-      </article>
-    
-
-      <article class="article" data-category="軍事" data-id="19">
-        
-      <figure class="visual" aria-label="軍事を象徴する自律兵器のイラスト">
-        <svg viewBox="0 0 600 256" role="img" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="bg-19" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#7f1d1d"/>
-              <stop offset="1" stop-color="#07111f"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="256" fill="url(#bg-19)"/>
-          <circle cx="150" cy="60" r="8" fill="#fca5a5" opacity="0.16"/><circle cx="355" cy="65" r="15" fill="#fca5a5" opacity="0.24"/><circle cx="50" cy="70" r="9" fill="#fca5a5" opacity="0.32"/><circle cx="255" cy="75" r="3" fill="#fca5a5" opacity="0.40"/><circle cx="460" cy="80" r="10" fill="#fca5a5" opacity="0.16"/><circle cx="155" cy="85" r="4" fill="#fca5a5" opacity="0.24"/><circle cx="360" cy="90" r="11" fill="#fca5a5" opacity="0.32"/>
-          
-          <circle cx="300" cy="128" r="76" fill="none" stroke="#fca5a5" stroke-width="5"/>
-          <circle cx="300" cy="128" r="42" fill="none" stroke="#fee2e2" stroke-width="4"/>
-          <path d="M300 28v58M300 170v58M200 128h58M342 128h58" stroke="#fca5a5" stroke-width="6" stroke-linecap="round"/>
-          <path d="M300 128l74-62M374 66l-8 34M374 66l-34 8" fill="none" stroke="#fee2e2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="300" cy="128" r="11" fill="#fca5a5"/>
-        
-        </svg>
-        <figcaption>イメージ画像（イラスト）— 実際の報道写真ではありません</figcaption>
-      </figure>
-    
-        <div class="article-main">
-          <div class="meta">
-            <span class="category">軍事</span>
-            <time datetime="2026-09-05">2026年9月5日</time>
-            <span class="source">Reuters</span>
-          </div>
-          <h2>国連の自律型兵器協議、拘束力のない文書で合意——規制交渉への道筋と定義の希薄化</h2>
-          
-          <p class="body-text"><strong>要約：国連の枠組みの協議で、自律型兵器に関する拘束力のない文書に128か国が合意した。ただしこの文書に法律としての拘束力はなく、人権団体からは定義などが最終段階で大幅に弱められたとの批判も出ている。</strong><br>特定通常兵器使用禁止制限条約（CCW）という国際的な枠組みの締約国128か国は、2026年9月、ジュネーブで開かれた協議で、自律型兵器に関する文書に合意した。この文書は、将来の国際ルールへの道筋となりうるものと位置づけられている。自律型兵器とは、人間が細かく指示しなくても、標的の選定や攻撃の判断を機械が行う兵器のことだ。<span class="more-text" id="more-19" hidden>ただし、この文書に法律としての拘束力はない。人権団体「Stop Killer Robots」は、自律型兵器の定義や、市民への危害を減らすための策が、協議の最終段階で大幅に弱められたと批判した。米国やロシアは、国際的に拘束力のある規則よりも、各国がそれぞれガイドライン（指針）を設けるやり方を志向したとされる。「人間による有意な統制」（人間が実質的に判断に関与すること）を誰がどう担保するかが曖昧なまま、技術の実装だけが先に進む構図が続いている。</span></p>
-          <button class="read-more" type="button" aria-expanded="false" aria-controls="more-19">続きを読む</button>
-        
-          <p class="original"><a href="https://www.reuters.com/world/states-reach-agreement-autonomous-weapons-talks-geneva-2026-09-05/" target="_blank" rel="noopener noreferrer">元記事を読む</a></p>
-          <aside class="kurata" aria-label="倉田くんのひと言">
-            
-      <span class="face" role="img" aria-label="倉田くんの苦笑い顔">
-        <svg viewBox="0 0 104 104" aria-hidden="true" focusable="false">
-          <circle cx="52" cy="52" r="47" fill="#f4c7a1"/>
-          <path d="M8 48c2-31 22-45 45-45 25 0 42 15 43 42-13-18-25-25-43-25-18 0-32 8-45 28Z" fill="#26324a"/>
-          <path d="M73 18h23v50H84c-8-14-12-31-11-50Z" fill="#64748b" opacity=".9"/>
-          <path d="M28 40l17 6M76 46l-16-5" fill="none" stroke="#26324a" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="37" cy="57" r="4.5" fill="#172033"/>
-          <circle cx="68" cy="57" r="12" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-          <circle cx="68" cy="57" r="6" fill="#22ff88"/>
-          <circle cx="68" cy="57" r="2.4" fill="#ecfdf5"/>
-          <path d="M80 57h13M68 45V31M68 82V69" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-          <path d="M39 80q13-7 27 1" fill="none" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
-          <path d="M18 72h12M74 88h14" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </span>
-    
-            <div>
-              <p class="kurata-label">倉田くんのひと言</p>
-              <p>話し合いの結論が『拘束力なし』って、提出期限が『目安』みたいな頼りなさだよね。決めるはずの人間が決めきれない間に、機械のほうが先に進んでいく感じがするなあ。</p>
-            </div>
-          </aside>
-        </div>
-      </article>
-    
-
-      <article class="article" data-category="AI統治" data-id="8">
-        
-      <figure class="visual" aria-label="AI統治を象徴する回路と統治のイラスト">
-        <svg viewBox="0 0 600 256" role="img" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="bg-8" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#4c1d95"/>
-              <stop offset="1" stop-color="#07111f"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="256" fill="url(#bg-8)"/>
-          <circle cx="66" cy="200" r="13" fill="#c4b5fd" opacity="0.16"/><circle cx="73" cy="157" r="7" fill="#c4b5fd" opacity="0.24"/><circle cx="80" cy="114" r="14" fill="#c4b5fd" opacity="0.32"/><circle cx="87" cy="71" r="8" fill="#c4b5fd" opacity="0.40"/><circle cx="94" cy="218" r="15" fill="#c4b5fd" opacity="0.16"/><circle cx="101" cy="175" r="9" fill="#c4b5fd" opacity="0.24"/><circle cx="108" cy="132" r="3" fill="#c4b5fd" opacity="0.32"/>
-          
-          <rect x="238" y="62" width="124" height="124" rx="18" fill="none" stroke="#c4b5fd" stroke-width="5"/>
-          <circle cx="300" cy="124" r="25" fill="#c4b5fd"/>
-          <path d="M238 92H150v48H82M362 92h88v48h68M238 158h-62v42H96M362 158h62v42h80M300 62V28M300 220v-34" fill="none" stroke="#ede9fe" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="82" cy="140" r="9" fill="#c4b5fd"/><circle cx="518" cy="140" r="9" fill="#c4b5fd"/>
-          <circle cx="96" cy="200" r="9" fill="#c4b5fd"/><circle cx="504" cy="200" r="9" fill="#c4b5fd"/>
-        
-        </svg>
-        <figcaption>イメージ画像（イラスト）— 実際の報道写真ではありません</figcaption>
-      </figure>
-    
-        <div class="article-main">
-          <div class="meta">
-            <span class="category">AI統治</span>
-            <time datetime="2026-07-31">2026年7月31日</time><span class="date-note">（発表日。執行開始は2026-08-02）</span>
-            <span class="source">欧州委員会</span>
-          </div>
-          <h2>EUのAI法、執行フェーズに突入——「社会スコアリング」等の禁止行為も執行対象に</h2>
-          
-          <p class="body-text"><strong>要約：欧州委員会がAI法の執行を本格的に始め、社会スコアリングなどの禁止行為も取り締まりの対象になった。執行には、チャットボットがAIであることの明示や、AI生成コンテンツへの目印付けといった透明性の義務も含まれる。</strong><br>欧州委員会は2026年8月2日から、AI法（AI Act）の執行を本格的に始めた。執行とは、法律を実際に運用して違反を取り締まる段階のことだ。適用されるルールには、チャットボットがAIであることを明かすこと、ディープフェイクに表示をすること、AIが作ったコンテンツに機械が読み取れる目印を付けること、といった透明性の義務が含まれる。<span class="more-text" id="more-8" hidden>ディープフェイクとは、AIで作った本物そっくりの偽の映像や音声などのことだ。執行にあたるのは、欧州委員会のAIオフィスと各国の当局だ。人を巧みに操るシステムや、不当な社会スコアリングといった「禁止行為」への執行も、対象に含まれる。社会スコアリングとは、人の行動を点数化して評価し、その評価によって扱いを変える仕組みのことだ。透明性に関する行動規範には、180を超える組織が署名した。社会スコアリングの禁止を明文化した世界初の包括的な規制であり、「ディストピア化を法で押し戻す」側の動きとして位置づけられる。一方で、禁止と許可の線引きを行政が運用する以上、その判断そのものがAI利用の許容範囲を決める力を持つという両面性もある。</span></p>
-          <button class="read-more" type="button" aria-expanded="false" aria-controls="more-8">続きを読む</button>
-        
-          <p class="original"><a href="https://cyprus.representation.ec.europa.eu/news/commission-starts-enforcing-ai-act-rules-and-new-transparency-requirements-2-august-2026-07-31_en" target="_blank" rel="noopener noreferrer">元記事を読む</a></p>
-          <aside class="kurata" aria-label="倉田くんのひと言">
-            
-      <span class="face" role="img" aria-label="倉田くんの感心顔">
-        <svg viewBox="0 0 104 104" aria-hidden="true" focusable="false">
-          <circle cx="52" cy="52" r="47" fill="#f4c7a1"/>
-          <path d="M8 48c2-31 22-45 45-45 25 0 42 15 43 42-13-18-25-25-43-25-18 0-32 8-45 28Z" fill="#26324a"/>
-          <path d="M73 18h23v50H84c-8-14-12-31-11-50Z" fill="#64748b" opacity=".9"/>
-          <path d="M28 39q9-6 18 0M58 39q9-6 18 0" fill="none" stroke="#26324a" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="37" cy="57" r="4.5" fill="#172033"/>
-          <circle cx="68" cy="57" r="12" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-          <circle cx="68" cy="57" r="6" fill="#22ff88"/>
-          <circle cx="68" cy="57" r="2.4" fill="#ecfdf5"/>
-          <path d="M80 57h13M68 45V31M68 82V69" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-          <path d="M39 76q13 12 27 0" fill="none" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
-          <path d="M18 72h12M74 88h14" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </span>
-    
-            <div>
-              <p class="kurata-label">倉田くんのひと言</p>
-              <p>『人を点数付けするAIはダメ』って、法律でちゃんと止めに来たのは素直にすごいと思う。ルールで未来を変えようとする大人の本気、嫌いじゃないな。</p>
-            </div>
-          </aside>
-        </div>
-      </article>
-    
-
-      <article class="article" data-category="AI統治" data-id="9">
-        
-      <figure class="visual" aria-label="AI統治を象徴する回路と統治のイラスト">
-        <svg viewBox="0 0 600 256" role="img" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="bg-9" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#4c1d95"/>
-              <stop offset="1" stop-color="#07111f"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="256" fill="url(#bg-9)"/>
-          <circle cx="69" cy="205" r="14" fill="#c4b5fd" opacity="0.16"/><circle cx="77" cy="163" r="8" fill="#c4b5fd" opacity="0.24"/><circle cx="85" cy="121" r="15" fill="#c4b5fd" opacity="0.32"/><circle cx="93" cy="79" r="9" fill="#c4b5fd" opacity="0.40"/><circle cx="101" cy="37" r="3" fill="#c4b5fd" opacity="0.16"/><circle cx="109" cy="185" r="10" fill="#c4b5fd" opacity="0.24"/><circle cx="117" cy="143" r="4" fill="#c4b5fd" opacity="0.32"/>
-          
-          <rect x="238" y="62" width="124" height="124" rx="18" fill="none" stroke="#c4b5fd" stroke-width="5"/>
-          <circle cx="300" cy="124" r="25" fill="#c4b5fd"/>
-          <path d="M238 92H150v48H82M362 92h88v48h68M238 158h-62v42H96M362 158h62v42h80M300 62V28M300 220v-34" fill="none" stroke="#ede9fe" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="82" cy="140" r="9" fill="#c4b5fd"/><circle cx="518" cy="140" r="9" fill="#c4b5fd"/>
-          <circle cx="96" cy="200" r="9" fill="#c4b5fd"/><circle cx="504" cy="200" r="9" fill="#c4b5fd"/>
-        
-        </svg>
-        <figcaption>イメージ画像（イラスト）— 実際の報道写真ではありません</figcaption>
-      </figure>
-    
-        <div class="article-main">
-          <div class="meta">
-            <span class="category">AI統治</span>
-            <time datetime="2026-07-06">2026年7月6日</time><span class="date-note">（報道日。規制の施行は2026-07-15）</span>
-            <span class="source">South China Morning Post／Bloomberg（GIGAZINEが紹介）</span>
-          </div>
-          <h2>中国、AIコンパニオン規制が施行——ByteDanceとAlibabaが「人間らしいAI」機能を停止</h2>
-          
-          <p class="body-text"><strong>要約：中国でAIコンパニオンを対象とする規制が施行され、大手IT企業が人間らしいAIを作る機能を停止した。施行を前に、ByteDanceの「豆包」とAlibabaの「通義千問」は、人間らしいAIを作れるカスタムエージェント機能を停止した。</strong><br>中国では2026年7月15日、擬人化AIとの対話サービスを対象とする「AI擬人化インタラクションサービス管理暫定弁法」が施行された。施行とは、法律やルールが実際に効力を持ち始めることだ。擬人化AIとは、人間のように振る舞うAIのことである。<span class="more-text" id="more-9" hidden>このルールは、相手がAIであることを明示すること、依存や中毒への警告を出すこと、2時間ごとに利用を休むよう促す通知を出すことなどを義務付けている。利用者が危機的な状態にある場合に介入すること、未成年者と仮想パートナーとの親密な関係を禁じることも盛り込まれている。感情的・対人的なAIに特化した規制としては、世界で初めてとされる。施行を前に、中国の大手IT企業ByteDanceの「豆包」とAlibabaの「通義千問」は、人間らしいAIを作れるカスタムエージェント機能を停止した。カスタムエージェントとは、利用者が性格や口調を設定して、自分専用のAIの相手役を作れる機能のことだ。人とAIの「関係性」そのものが国家の規制対象になった点が、この動きの新しさである。依存を防ぐという保護の目的と引き換えに、どのような対話や感情表現が許されるかを行政が線引きする形になっている。</span></p>
-          <button class="read-more" type="button" aria-expanded="false" aria-controls="more-9">続きを読む</button>
-        
-          <p class="original"><a href="https://gigazine.net/news/20260706-bytedance-alibaba-disable-humanlike-ai/" target="_blank" rel="noopener noreferrer">元記事を読む</a></p>
-          <aside class="kurata" aria-label="倉田くんのひと言">
-            
-      <span class="face" role="img" aria-label="倉田くんの苦笑い顔">
-        <svg viewBox="0 0 104 104" aria-hidden="true" focusable="false">
-          <circle cx="52" cy="52" r="47" fill="#f4c7a1"/>
-          <path d="M8 48c2-31 22-45 45-45 25 0 42 15 43 42-13-18-25-25-43-25-18 0-32 8-45 28Z" fill="#26324a"/>
-          <path d="M73 18h23v50H84c-8-14-12-31-11-50Z" fill="#64748b" opacity=".9"/>
-          <path d="M28 40l17 6M76 46l-16-5" fill="none" stroke="#26324a" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="37" cy="57" r="4.5" fill="#172033"/>
-          <circle cx="68" cy="57" r="12" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-          <circle cx="68" cy="57" r="6" fill="#22ff88"/>
-          <circle cx="68" cy="57" r="2.4" fill="#ecfdf5"/>
-          <path d="M80 57h13M68 45V31M68 82V69" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-          <path d="M39 80q13-7 27 1" fill="none" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
-          <path d="M18 72h12M74 88h14" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </span>
-    
-            <div>
-              <p class="kurata-label">倉田くんのひと言</p>
-              <p>AIと2時間しゃべったら『休みなさい』って言われる時代かあ。僕も夜更かしで先生に怒られるけど、相手がAIでも依存対策が要るって、結構リアルな話だよね。</p>
-            </div>
-          </aside>
-        </div>
-      </article>
-    
-
-      <article class="article" data-category="スコアリング" data-id="13">
-        
-      <figure class="visual" aria-label="スコアリングを象徴する評価と数値のイラスト">
-        <svg viewBox="0 0 600 256" role="img" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="bg-13" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#78350f"/>
-              <stop offset="1" stop-color="#07111f"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="256" fill="url(#bg-13)"/>
-          <circle cx="291" cy="45" r="6" fill="#fbbf24" opacity="0.16"/><circle cx="373" cy="47" r="13" fill="#fbbf24" opacity="0.24"/><circle cx="455" cy="49" r="7" fill="#fbbf24" opacity="0.32"/><circle cx="537" cy="51" r="14" fill="#fbbf24" opacity="0.40"/><circle cx="109" cy="53" r="8" fill="#fbbf24" opacity="0.16"/><circle cx="191" cy="55" r="15" fill="#fbbf24" opacity="0.24"/><circle cx="273" cy="57" r="9" fill="#fbbf24" opacity="0.32"/>
-          
-          <path d="M118 210V92M218 210V62M318 210V126M418 210V44" stroke="#fbbf24" stroke-width="34" stroke-linecap="round"/>
-          <path d="M76 210h448" stroke="#fef3c7" stroke-width="5" stroke-linecap="round"/>
-          <path d="M118 92l100-30 100 64 100-82" fill="none" stroke="#fff7ed" stroke-width="5" stroke-linejoin="round"/>
-          <circle cx="418" cy="44" r="12" fill="#fff7ed"/>
-        
-        </svg>
-        <figcaption>イメージ画像（イラスト）— 実際の報道写真ではありません</figcaption>
-      </figure>
-    
-        <div class="article-main">
-          <div class="meta">
-            <span class="category">スコアリング</span>
-            <time datetime="2026-05-29">2026年5月29日</time>
-            <span class="source">Phys.org（ノースイースタン大学等の研究チーム調査）</span>
-          </div>
-          <h2>「ボスウェア」は従業員データを第三者と共有していた——主要9プラットフォームを大学研究チームが調査</h2>
-          
-          <p class="body-text"><strong>要約：従業員監視ソフト主要9製品のすべてが、従業員の氏名やメールアドレスなどの個人情報を第三者と共有していたことが大学の調査で分かった。確認された共有は合わせて121件にのぼり、共有先にはFacebook、Google、Microsoftなどが含まれていた。</strong><br>ノースイースタン大学、ヴァンダービルト大学、UCバークレー、コロンビア大学の研究者らが、従業員モニタリング・ソフトウェアの主要な9製品を調査した。従業員モニタリング・ソフトウェアは、通称「ボスウェア」と呼ばれる、勤務中のパソコン操作などを記録・監視するソフトだ。調査の結果、対象のすべてが、従業員の氏名、メールアドレス、勤務先といった「誰のことか分かる情報」を、第三者と共有していたことが分かった。<span class="more-text" id="more-13" hidden>確認された共有は合わせて121件にのぼった。共有先にはFacebook、Google、Microsoftなどが含まれていた。一部の製品は、バックグラウンド（利用者が気づかない裏側）で正確な位置情報を追跡していたという。つまり、勤務中の行動の記録が、雇用主（会社）の管理という本来の目的を超えて、広告やデータ流通の仕組みの中に流れ込んでいたことになる。監視で集めたデータが別の目的に使われる「二次流通」が、監視の及ぶ範囲を広げていく経路になっている。</span></p>
-          <button class="read-more" type="button" aria-expanded="false" aria-controls="more-13">続きを読む</button>
-        
-          <p class="original"><a href="https://phys.org/news/2026-05-bossware-spying-workers.pdf" target="_blank" rel="noopener noreferrer">元記事を読む</a></p>
-          <aside class="kurata" aria-label="倉田くんのひと言">
-            
-      <span class="face" role="img" aria-label="倉田くんの心配顔">
-        <svg viewBox="0 0 104 104" aria-hidden="true" focusable="false">
-          <circle cx="52" cy="52" r="47" fill="#f4c7a1"/>
-          <path d="M8 48c2-31 22-45 45-45 25 0 42 15 43 42-13-18-25-25-43-25-18 0-32 8-45 28Z" fill="#26324a"/>
-          <path d="M73 18h23v50H84c-8-14-12-31-11-50Z" fill="#64748b" opacity=".9"/>
-          <path d="M28 47l17-7M76 40l-16 7" fill="none" stroke="#26324a" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="37" cy="57" r="4.5" fill="#172033"/>
-          <circle cx="68" cy="57" r="12" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-          <circle cx="68" cy="57" r="6" fill="#22ff88"/>
-          <circle cx="68" cy="57" r="2.4" fill="#ecfdf5"/>
-          <path d="M80 57h13M68 45V31M68 82V69" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-          <path d="M39 83q13-9 27 0" fill="none" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
-          <path d="M18 72h12M74 88h14" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </span>
-    
-            <div>
-              <p class="kurata-label">倉田くんのひと言</p>
-              <p>仕事を見張られるだけじゃなくて、名前やメールまで広告会社に渡ってたって。『何のために集めたデータか』って約束が一番大事なのに、そこが一番ゆるいのが怖いよ。</p>
-            </div>
-          </aside>
-        </div>
-      </article>
-    
-
-      <article class="article" data-category="監視" data-id="5">
-        
-      <figure class="visual" aria-label="監視を象徴するカメラと視線のイラスト">
-        <svg viewBox="0 0 600 256" role="img" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="bg-5" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#164e63"/>
-              <stop offset="1" stop-color="#07111f"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="256" fill="url(#bg-5)"/>
-          <circle cx="450" cy="110" r="4" fill="#67e8f9" opacity="0.16"/><circle cx="415" cy="125" r="11" fill="#67e8f9" opacity="0.24"/><circle cx="380" cy="140" r="5" fill="#67e8f9" opacity="0.32"/><circle cx="345" cy="155" r="12" fill="#67e8f9" opacity="0.40"/><circle cx="310" cy="170" r="6" fill="#67e8f9" opacity="0.16"/><circle cx="275" cy="185" r="13" fill="#67e8f9" opacity="0.24"/><circle cx="240" cy="200" r="7" fill="#67e8f9" opacity="0.32"/>
-          
-          <circle cx="300" cy="128" r="72" fill="none" stroke="#67e8f9" stroke-width="5"/>
-          <circle cx="300" cy="128" r="34" fill="#67e8f9" opacity=".9"/>
-          <circle cx="300" cy="128" r="13" fill="#07111f"/>
-          <path d="M92 128 Q300 8 508 128 Q300 248 92 128Z" fill="none" stroke="#e0f2fe" stroke-width="3" opacity=".72"/>
-          <path d="M300 56v-28M300 228v-28M228 128h-28M400 128h-28" stroke="#67e8f9" stroke-width="5" stroke-linecap="round"/>
-        
-        </svg>
-        <figcaption>イメージ画像（イラスト）— 実際の報道写真ではありません</figcaption>
-      </figure>
-    
-        <div class="article-main">
-          <div class="meta">
-            <span class="category">監視</span>
-            <time datetime="2026-04-27">2026年4月27日</time>
-            <span class="source">日本経済新聞</span>
-          </div>
-          <h2>東京・荒川区、AI顔識別カメラの実証を開始——行方不明者捜索を目的に屋外で自治体初</h2>
-          
-          <p class="body-text"><strong>要約：東京・荒川区が、行方不明者の捜索を目的にAI顔識別カメラ33台の実証実験を屋外で始めた。仕組みは、家族から提供を受けた行方不明の子どもや認知症の高齢者の顔写真とカメラ映像を照合し、早期発見につなげるものだ。</strong><br>東京都荒川区は2026年4月、日暮里・西日暮里駅周辺の防犯カメラ33台を、AI顔識別カメラに置き換える実証実験を開始した。実証実験とは、本格的な運用の前に、実際に使って効果や問題を確かめる取り組みのことだ。仕組みは、行方不明の子どもや認知症の高齢者の家族から顔写真の提供を受け、カメラ映像と照合して早期発見につなげるというものだ。<span class="more-text" id="more-5" hidden>つまり、照合の対象は不特定多数ではなく、家族から写真が提供された行方不明者に限られる形になっている。自治体による屋外での本格運用は、日本で初めてとされる。映像は7日間保存され、映像にアクセスできるのは一部の職員に制限されている。導入の目的は弱い立場の人の保護であり、運用にもこうした制限が設けられている。一方で、「街頭カメラ網と顔の照合」という仕組みそのものが、自治体レベルで整い始めた点が注目される。照合の対象リストに誰が載るのか、その決め方の透明性が、この制度の性格を左右する。</span></p>
-          <button class="read-more" type="button" aria-expanded="false" aria-controls="more-5">続きを読む</button>
-        
-          <p class="original"><a href="https://www.nikkei.com/article/DGXZQOUE271M40X20C26A4000000/" target="_blank" rel="noopener noreferrer">元記事を読む</a></p>
-          <aside class="kurata" aria-label="倉田くんのひと言">
-            
-      <span class="face" role="img" aria-label="倉田くんの感心顔">
-        <svg viewBox="0 0 104 104" aria-hidden="true" focusable="false">
-          <circle cx="52" cy="52" r="47" fill="#f4c7a1"/>
-          <path d="M8 48c2-31 22-45 45-45 25 0 42 15 43 42-13-18-25-25-43-25-18 0-32 8-45 28Z" fill="#26324a"/>
-          <path d="M73 18h23v50H84c-8-14-12-31-11-50Z" fill="#64748b" opacity=".9"/>
-          <path d="M28 39q9-6 18 0M58 39q9-6 18 0" fill="none" stroke="#26324a" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="37" cy="57" r="4.5" fill="#172033"/>
-          <circle cx="68" cy="57" r="12" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-          <circle cx="68" cy="57" r="6" fill="#22ff88"/>
-          <circle cx="68" cy="57" r="2.4" fill="#ecfdf5"/>
-          <path d="M80 57h13M68 45V31M68 82V69" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-          <path d="M39 76q13 12 27 0" fill="none" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
-          <path d="M18 72h12M74 88h14" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </span>
-    
-            <div>
-              <p class="kurata-label">倉田くんのひと言</p>
-              <p>行方不明のおじいちゃんや子どもを探すためなら、応援したくなる仕組みだよね。写真は家族が出したものだけ、っていう線引きがちゃんと守られるかが大事だと思うな。</p>
-            </div>
-          </aside>
-        </div>
-      </article>
-    
-
-      <article class="article" data-category="脳・身体" data-id="16">
-        
-      <figure class="visual" aria-label="脳・身体を象徴する脳と身体のイラスト">
-        <svg viewBox="0 0 600 256" role="img" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="bg-16" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#831843"/>
-              <stop offset="1" stop-color="#07111f"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="256" fill="url(#bg-16)"/>
-          <circle cx="291" cy="185" r="12" fill="#f9a8d4" opacity="0.16"/><circle cx="373" cy="177" r="6" fill="#f9a8d4" opacity="0.24"/><circle cx="455" cy="169" r="13" fill="#f9a8d4" opacity="0.32"/><circle cx="537" cy="161" r="7" fill="#f9a8d4" opacity="0.40"/><circle cx="109" cy="153" r="14" fill="#f9a8d4" opacity="0.16"/><circle cx="191" cy="145" r="8" fill="#f9a8d4" opacity="0.24"/><circle cx="273" cy="137" r="15" fill="#f9a8d4" opacity="0.32"/>
-          
-          <path d="M300 48c-24-24-78-18-94 14-34 4-52 42-34 68-18 30 2 68 34 74 14 30 66 38 94 12 28 26 80 18 94-12 32-6 52-44 34-74 18-26 0-64-34-68-16-32-70-38-94-14Z" fill="none" stroke="#f9a8d4" stroke-width="5"/>
-          <path d="M300 54v154M244 92c28 18 18 42-8 56M356 92c-28 18-18 42 8 56M248 174c24-14 42-8 52 12M352 174c-24-14-42-8-52 12" fill="none" stroke="#fdf2f8" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="300" cy="132" r="13" fill="#f9a8d4"/>
-        
-        </svg>
-        <figcaption>イメージ画像（イラスト）— 実際の報道写真ではありません</figcaption>
-      </figure>
-    
-        <div class="article-main">
-          <div class="meta">
-            <span class="category">脳・身体</span>
-            <time datetime="2026-04-17">2026年4月17日</time><span class="date-note">（中国の国家薬品監督管理局（NMPA）の承認は2026-03-13）</span>
-            <span class="source">Nature Biotechnology</span>
-          </div>
-          <h2>中国、侵襲型BCI「NEO」に世界初の商業承認——脳インプラントが医療保険の対象に</h2>
-          
-          <p class="body-text"><strong>要約：中国の規制当局が侵襲型BCI「NEO」に世界初の商業承認を与え、医療保険の対象にもなった。NEOは硬膜の上に置くコインほどの大きさの無線デバイスで、脊髄損傷でまひした患者の手の動きを助けることを目的としている。</strong><br>中国の国家薬品監督管理局（NMPA）は2026年3月13日、Neuracle（博瑞康）と清華大学が開発した「NEO」という装置に対し、世界初の商業承認を与えた。商業承認とは、製品として販売してよいという認可のことだ。NEOは侵襲型ブレイン・コンピュータ・インターフェース（BCI）で、脳に直接関わって信号を読み書きする技術を使う。<span class="more-text" id="more-16" hidden>ただしNEOは「半侵襲型」と呼ばれるタイプで、脳そのものではなく、脳を包む膜（硬膜）の上に置く方式だ。装置はコインほどの大きさの無線デバイスである。脊髄（背骨の中を通る神経）の損傷によってまひした患者の、手の動きを助けることを目的としている。承認の直後には医療保険のコードも付けられ、治療として保険が使えるようになった。さらに、最新の5か年計画（国の5年間の重点計画）では、BCIが重点的に育てる産業の一つに位置付けられている。承認、保険の適用、産業としての育成が、国の主導で一気に進んだ形だ。普及の速さと引き換えに、長期的な安全性のデータや、脳データの取り扱いに関する社会的な合意形成のプロセスは短くなりやすい点が論点になる。</span></p>
-          <button class="read-more" type="button" aria-expanded="false" aria-controls="more-16">続きを読む</button>
-        
-          <p class="original"><a href="https://www.nature.com/articles/s41587-026-03101-8" target="_blank" rel="noopener noreferrer">元記事を読む</a></p>
-          <aside class="kurata" aria-label="倉田くんのひと言">
-            
-      <span class="face" role="img" aria-label="倉田くんの驚き顔">
-        <svg viewBox="0 0 104 104" aria-hidden="true" focusable="false">
-          <circle cx="52" cy="52" r="47" fill="#f4c7a1"/>
-          <path d="M8 48c2-31 22-45 45-45 25 0 42 15 43 42-13-18-25-25-43-25-18 0-32 8-45 28Z" fill="#26324a"/>
-          <path d="M73 18h23v50H84c-8-14-12-31-11-50Z" fill="#64748b" opacity=".9"/>
-          <path d="M28 37q9-7 18 0M58 37q9-7 18 0" fill="none" stroke="#26324a" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="37" cy="57" r="4.5" fill="#172033"/>
-          <circle cx="68" cy="57" r="12" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-          <circle cx="68" cy="57" r="6" fill="#22ff88"/>
-          <circle cx="68" cy="57" r="2.4" fill="#ecfdf5"/>
-          <path d="M80 57h13M68 45V31M68 82V69" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-          <rect x="46" y="75" width="13" height="14" rx="6" fill="#7c2d12"/>
-          <path d="M18 72h12M74 88h14" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </span>
-    
-            <div>
-              <p class="kurata-label">倉田くんのひと言</p>
-              <p>脳のチップが保険の対象って、もう『未来の技術』じゃなくて普通の医療の話じゃん。僕の右目も、そのうち保険で直せる時代が来るのかな。</p>
-            </div>
-          </aside>
-        </div>
-      </article>
-    
-
-      <article class="article" data-category="監視" data-id="4">
-        
-      <figure class="visual" aria-label="監視を象徴するカメラと視線のイラスト">
-        <svg viewBox="0 0 600 256" role="img" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="bg-4" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#164e63"/>
-              <stop offset="1" stop-color="#07111f"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="256" fill="url(#bg-4)"/>
-          <circle cx="447" cy="105" r="3" fill="#67e8f9" opacity="0.16"/><circle cx="411" cy="119" r="10" fill="#67e8f9" opacity="0.24"/><circle cx="375" cy="133" r="4" fill="#67e8f9" opacity="0.32"/><circle cx="339" cy="147" r="11" fill="#67e8f9" opacity="0.40"/><circle cx="303" cy="161" r="5" fill="#67e8f9" opacity="0.16"/><circle cx="267" cy="175" r="12" fill="#67e8f9" opacity="0.24"/><circle cx="231" cy="189" r="6" fill="#67e8f9" opacity="0.32"/>
-          
-          <circle cx="300" cy="128" r="72" fill="none" stroke="#67e8f9" stroke-width="5"/>
-          <circle cx="300" cy="128" r="34" fill="#67e8f9" opacity=".9"/>
-          <circle cx="300" cy="128" r="13" fill="#07111f"/>
-          <path d="M92 128 Q300 8 508 128 Q300 248 92 128Z" fill="none" stroke="#e0f2fe" stroke-width="3" opacity=".72"/>
-          <path d="M300 56v-28M300 228v-28M228 128h-28M400 128h-28" stroke="#67e8f9" stroke-width="5" stroke-linecap="round"/>
-        
-        </svg>
-        <figcaption>イメージ画像（イラスト）— 実際の報道写真ではありません</figcaption>
-      </figure>
-    
-        <div class="article-main">
-          <div class="meta">
-            <span class="category">監視</span>
-            <time datetime="2026-04-10">2026年4月10日</time>
-            <span class="source">欧州委員会</span>
-          </div>
-          <h2>EUの出入国システム（EES）が域外全境界で全面運用——顔画像と指紋の登録が標準化</h2>
-          
-          <p class="body-text"><strong>要約：EUの出入国システムが域外全境界で全面運用に入り、短期滞在者の顔画像と指紋の登録が標準化された。欧州議会調査局によれば、運用開始から約半年で5,200万件を超える国境通過が処理されたという。</strong><br>EUの出入国システム（EES）は2026年4月10日、シェンゲン圏のすべての対外国境で全面運用に入った。シェンゲン圏とは、EU加盟国の多くが参加する、国境検査なしに移動できる地域のことだ。このシステムでは、短期滞在の非EU市民について、国境を通過するたびに顔画像と指紋を含む生体情報が記録される。<span class="more-text" id="more-4" hidden>生体情報とは、顔や指紋といった身体の特徴を使った本人確認の情報のことだ。入国を拒否されたという情報も、国どうしで共有される仕組みになっている。欧州議会調査局のブリーフィングによれば、運用開始から約半年で5,200万件を超える国境通過が処理された。その中で、約27,000件の入国拒否と、約700件の治安リスクに当たる人の特定があったという。これまでパスポートへのスタンプなどで管理されてきた出入国の記録が、本人の申告ではなく国家側のデータベースに蓄積されていく形になる。記録を本来の目的以外（犯罪捜査への転用など）にどこまで使うのかや、保存期間をどう運用するのかが、今後の論点になる。</span></p>
-          <button class="read-more" type="button" aria-expanded="false" aria-controls="more-4">続きを読む</button>
-        
-          <p class="original"><a href="https://home-affairs.ec.europa.eu/news/entryexit-system-ees-fully-operational-2026-04-10_en" target="_blank" rel="noopener noreferrer">元記事を読む</a></p>
-          <aside class="kurata" aria-label="倉田くんのひと言">
-            
-      <span class="face" role="img" aria-label="倉田くんの苦笑い顔">
-        <svg viewBox="0 0 104 104" aria-hidden="true" focusable="false">
-          <circle cx="52" cy="52" r="47" fill="#f4c7a1"/>
-          <path d="M8 48c2-31 22-45 45-45 25 0 42 15 43 42-13-18-25-25-43-25-18 0-32 8-45 28Z" fill="#26324a"/>
-          <path d="M73 18h23v50H84c-8-14-12-31-11-50Z" fill="#64748b" opacity=".9"/>
-          <path d="M28 40l17 6M76 46l-16-5" fill="none" stroke="#26324a" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="37" cy="57" r="4.5" fill="#172033"/>
-          <circle cx="68" cy="57" r="12" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-          <circle cx="68" cy="57" r="6" fill="#22ff88"/>
-          <circle cx="68" cy="57" r="2.4" fill="#ecfdf5"/>
-          <path d="M80 57h13M68 45V31M68 82V69" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-          <path d="M39 80q13-7 27 1" fill="none" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
-          <path d="M18 72h12M74 88h14" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </span>
-    
-            <div>
-              <p class="kurata-label">倉田くんのひと言</p>
-              <p>パスポートのスタンプ集めが趣味の人には寂しい話だね。その代わり、自分の顔と指紋が入国記録として残る時代かあ。便利さと引き換えに渡すものが増えてる気がする。</p>
-            </div>
-          </aside>
-        </div>
-      </article>
-    
-
-      <article class="article" data-category="スコアリング" data-id="11">
-        
-      <figure class="visual" aria-label="スコアリングを象徴する評価と数値のイラスト">
-        <svg viewBox="0 0 600 256" role="img" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="bg-11" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#78350f"/>
-              <stop offset="1" stop-color="#07111f"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="256" fill="url(#bg-11)"/>
-          <circle cx="285" cy="35" r="4" fill="#fbbf24" opacity="0.16"/><circle cx="365" cy="35" r="11" fill="#fbbf24" opacity="0.24"/><circle cx="445" cy="35" r="5" fill="#fbbf24" opacity="0.32"/><circle cx="525" cy="35" r="12" fill="#fbbf24" opacity="0.40"/><circle cx="95" cy="35" r="6" fill="#fbbf24" opacity="0.16"/><circle cx="175" cy="35" r="13" fill="#fbbf24" opacity="0.24"/><circle cx="255" cy="35" r="7" fill="#fbbf24" opacity="0.32"/>
-          
-          <path d="M118 210V92M218 210V62M318 210V126M418 210V44" stroke="#fbbf24" stroke-width="34" stroke-linecap="round"/>
-          <path d="M76 210h448" stroke="#fef3c7" stroke-width="5" stroke-linecap="round"/>
-          <path d="M118 92l100-30 100 64 100-82" fill="none" stroke="#fff7ed" stroke-width="5" stroke-linejoin="round"/>
-          <circle cx="418" cy="44" r="12" fill="#fff7ed"/>
-        
-        </svg>
-        <figcaption>イメージ画像（イラスト）— 実際の報道写真ではありません</figcaption>
-      </figure>
-    
-        <div class="article-main">
-          <div class="meta">
-            <span class="category">スコアリング</span>
-            <time datetime="2026-04-02">2026年4月2日</time><span class="date-note">（実施計画の発表日。「信用修復管理弁法」は2026-04-01施行）</span>
-            <span class="source">CMS（国際法律事務所）解説／中国国務院弁公庁・国家発展改革委員会発表</span>
-          </div>
-          <h2>中国、企業の信用状態を統一評価する制度へ——国務院が実施計画、信用修復の仕組みも整備</h2>
-          
-          <p class="body-text"><strong>要約：中国国務院が、企業の信用状態を統一的に総合評価する制度の実施計画を発表した。同じ年の4月1日には、一度下がった信用評価の記録を直して回復する手続きを定めた「信用修復管理弁法」も施行された。</strong><br>中国国務院弁公庁は2026年4月2日、企業の信用状態を統一的に総合評価する制度の実施計画を発表した。国務院弁公庁は、中国政府の中心的な機関の一つだ。企業を対象に、公的な信用評価を整える方向が示されており、AからDのような等級（ランク）付けも視野に入っている。<span class="more-text" id="more-11" hidden>これまで取引先ごとにばらばらだった信用の評価を、国が一つの物差しでまとめて行う形になる。同じ年の4月1日には、国家発展改革委員会の「信用修復管理弁法」も施行された。これは、「失信」（信用を失った状態）とされた情報について、その記録を直して回復するための手続きを定めたものだ。つまり、企業への評価と、一度下がった評価を回復する道筋の、両面で制度化が進んでいる。信用評価が個々の取引の履歴を超え、行政が一元的に等級を付ける仕組みになると、評価そのものが市場に参加するための前提条件になっていく。事業者は「スコアを下げない行動」を自ら選ぶようになるため、評価の仕組み自体が企業の行動を左右することになる。</span></p>
-          <button class="read-more" type="button" aria-expanded="false" aria-controls="more-11">続きを読む</button>
-        
-          <p class="original"><a href="https://cms.law/en/chn/news-insights/social-credit-system-in-china-faqs" target="_blank" rel="noopener noreferrer">元記事を読む</a></p>
-          <aside class="kurata" aria-label="倉田くんのひと言">
-            
-      <span class="face" role="img" aria-label="倉田くんの心配顔">
-        <svg viewBox="0 0 104 104" aria-hidden="true" focusable="false">
-          <circle cx="52" cy="52" r="47" fill="#f4c7a1"/>
-          <path d="M8 48c2-31 22-45 45-45 25 0 42 15 43 42-13-18-25-25-43-25-18 0-32 8-45 28Z" fill="#26324a"/>
-          <path d="M73 18h23v50H84c-8-14-12-31-11-50Z" fill="#64748b" opacity=".9"/>
-          <path d="M28 47l17-7M76 40l-16 7" fill="none" stroke="#26324a" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="37" cy="57" r="4.5" fill="#172033"/>
-          <circle cx="68" cy="57" r="12" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-          <circle cx="68" cy="57" r="6" fill="#22ff88"/>
-          <circle cx="68" cy="57" r="2.4" fill="#ecfdf5"/>
-          <path d="M80 57h13M68 45V31M68 82V69" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-          <path d="M39 83q13-9 27 0" fill="none" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
-          <path d="M18 72h12M74 88h14" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </span>
-    
-            <div>
-              <p class="kurata-label">倉田くんのひと言</p>
-              <p>会社にも通知表みたいな点数が付く時代かあ。点数を下げないようにビクビクするのが日常になるの、学生の僕でも息苦しさは想像できるよ。</p>
-            </div>
-          </aside>
-        </div>
-      </article>
-    
-
-      <article class="article" data-category="AI統治" data-id="10">
-        
-      <figure class="visual" aria-label="AI統治を象徴する回路と統治のイラスト">
-        <svg viewBox="0 0 600 256" role="img" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="bg-10" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#4c1d95"/>
-              <stop offset="1" stop-color="#07111f"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="256" fill="url(#bg-10)"/>
-          <circle cx="189" cy="215" r="15" fill="#c4b5fd" opacity="0.16"/><circle cx="237" cy="213" r="9" fill="#c4b5fd" opacity="0.24"/><circle cx="285" cy="211" r="3" fill="#c4b5fd" opacity="0.32"/><circle cx="333" cy="209" r="10" fill="#c4b5fd" opacity="0.40"/><circle cx="381" cy="207" r="4" fill="#c4b5fd" opacity="0.16"/><circle cx="429" cy="205" r="11" fill="#c4b5fd" opacity="0.24"/><circle cx="477" cy="203" r="5" fill="#c4b5fd" opacity="0.32"/>
-          
-          <rect x="238" y="62" width="124" height="124" rx="18" fill="none" stroke="#c4b5fd" stroke-width="5"/>
-          <circle cx="300" cy="124" r="25" fill="#c4b5fd"/>
-          <path d="M238 92H150v48H82M362 92h88v48h68M238 158h-62v42H96M362 158h62v42h80M300 62V28M300 220v-34" fill="none" stroke="#ede9fe" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="82" cy="140" r="9" fill="#c4b5fd"/><circle cx="518" cy="140" r="9" fill="#c4b5fd"/>
-          <circle cx="96" cy="200" r="9" fill="#c4b5fd"/><circle cx="504" cy="200" r="9" fill="#c4b5fd"/>
-        
-        </svg>
-        <figcaption>イメージ画像（イラスト）— 実際の報道写真ではありません</figcaption>
-      </figure>
-    
-        <div class="article-main">
-          <div class="meta">
-            <span class="category">AI統治</span>
-            <time datetime="2026-02-11">2026年2月11日</time><span class="date-note">（関連する調査報道は2025年11月に公表）</span>
-            <span class="source">AP通信</span>
-          </div>
-          <h2>米税関・国境警備局、隠しナンバープレートリーダーと予測分析でドライバーを監視——AP調査報道</h2>
-          
-          <p class="body-text"><strong>要約：米国境警備隊が、交通設備に隠したナンバープレート読み取り装置と予測分析でドライバーを監視していたことがAPの調査で明らかになった。2026年2月には、24を超えるプライバシー保護団体がカリフォルニア州に対し、約40台の隠し装置の撤去を求めた。</strong><br>AP通信の調査報道により、米国境警備隊が、工事用のバレルなど通常の交通設備の中に、ナンバープレートを読み取る装置を隠して設置していたことが明らかになった。工事用バレルとは、道路工事などで使う樽型の標識のことだ。読み取った車の走行パターンは、予測インテリジェンス・プログラムで分析されていた。<span class="more-text" id="more-10" hidden>予測インテリジェンス・プログラムとは、集めたデータから「不審」かどうかを予測する仕組みのことだ。この分析で不審と判定したドライバーを、停車させて調べていたという。関連する調査報道は2025年11月に公表されている。2026年2月には、24を超えるプライバシー保護団体がカリフォルニア州に対し、サンディエゴ郡とインペリアル郡で見つかった約40台の隠し装置の撤去を求めた。この仕組みでは、本人は監視されていること自体を知ることができない。疑いをかけられても反論する機会を持ちにくい点が、問題として指摘されている。容疑があるかどうかではなく、移動パターンの統計的な「異常さ」が取締りのきっかけになる点も、この仕組みの特徴だ。</span></p>
-          <button class="read-more" type="button" aria-expanded="false" aria-controls="more-10">続きを読む</button>
-        
-          <p class="original"><a href="https://portal.tds.net/news/read/article/the_associated_press-privacy_activists_call_for_california_to_remove_covert_license_plate_readers-ap/vendor/The%20Associated%20Press" target="_blank" rel="noopener noreferrer">元記事を読む</a></p>
-          <aside class="kurata" aria-label="倉田くんのひと言">
-            
-      <span class="face" role="img" aria-label="倉田くんの驚き顔">
-        <svg viewBox="0 0 104 104" aria-hidden="true" focusable="false">
-          <circle cx="52" cy="52" r="47" fill="#f4c7a1"/>
-          <path d="M8 48c2-31 22-45 45-45 25 0 42 15 43 42-13-18-25-25-43-25-18 0-32 8-45 28Z" fill="#26324a"/>
-          <path d="M73 18h23v50H84c-8-14-12-31-11-50Z" fill="#64748b" opacity=".9"/>
-          <path d="M28 37q9-7 18 0M58 37q9-7 18 0" fill="none" stroke="#26324a" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="37" cy="57" r="4.5" fill="#172033"/>
-          <circle cx="68" cy="57" r="12" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-          <circle cx="68" cy="57" r="6" fill="#22ff88"/>
-          <circle cx="68" cy="57" r="2.4" fill="#ecfdf5"/>
-          <path d="M80 57h13M68 45V31M68 82V69" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-          <rect x="46" y="75" width="13" height="14" rx="6" fill="#7c2d12"/>
-          <path d="M18 72h12M74 88h14" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </span>
-    
-            <div>
-              <p class="kurata-label">倉田くんのひと言</p>
-              <p>工事のバレルにカメラが隠れてたって、映画の話じゃないんだよね。知らないうちに走行パターンをチェックされてたって聞くと、普通にドライブするのも落ち着かないなあ。</p>
-            </div>
-          </aside>
-        </div>
-      </article>
-    
-
-      <article class="article" data-category="監視" data-id="6">
-        
-      <figure class="visual" aria-label="監視を象徴するカメラと視線のイラスト">
-        <svg viewBox="0 0 600 256" role="img" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="bg-6" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#164e63"/>
-              <stop offset="1" stop-color="#07111f"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="256" fill="url(#bg-6)"/>
-          <circle cx="453" cy="115" r="5" fill="#67e8f9" opacity="0.16"/><circle cx="419" cy="131" r="12" fill="#67e8f9" opacity="0.24"/><circle cx="385" cy="147" r="6" fill="#67e8f9" opacity="0.32"/><circle cx="351" cy="163" r="13" fill="#67e8f9" opacity="0.40"/><circle cx="317" cy="179" r="7" fill="#67e8f9" opacity="0.16"/><circle cx="283" cy="195" r="14" fill="#67e8f9" opacity="0.24"/><circle cx="249" cy="211" r="8" fill="#67e8f9" opacity="0.32"/>
-          
-          <circle cx="300" cy="128" r="72" fill="none" stroke="#67e8f9" stroke-width="5"/>
-          <circle cx="300" cy="128" r="34" fill="#67e8f9" opacity=".9"/>
-          <circle cx="300" cy="128" r="13" fill="#07111f"/>
-          <path d="M92 128 Q300 8 508 128 Q300 248 92 128Z" fill="none" stroke="#e0f2fe" stroke-width="3" opacity=".72"/>
-          <path d="M300 56v-28M300 228v-28M228 128h-28M400 128h-28" stroke="#67e8f9" stroke-width="5" stroke-linecap="round"/>
-        
-        </svg>
-        <figcaption>イメージ画像（イラスト）— 実際の報道写真ではありません</figcaption>
-      </figure>
-    
-        <div class="article-main">
-          <div class="meta">
-            <span class="category">監視</span>
-            <time datetime="2026-01-30">2026年1月30日</time>
-            <span class="source">AP通信</span>
-          </div>
-          <h2>米移民当局、顔・指紋照合アプリ「Mobile Fortify」を大規模運用——DHSが使用を認める</h2>
-          
-          <p class="body-text"><strong>要約：米移民当局が、顔と指紋をその場で照合するアプリ「Mobile Fortify」を取締りの現場で大規模に使っていることを国土安全保障省が認めた。イリノイ州とシカゴ市は、このアプリが現場で10万回以上使用されたとして訴訟を提起している。</strong><br>AP通信の取材に対し、米国土安全保障省（DHS）は、移民取締りの現場でNEC製の顔認証・指紋照合アプリ「Mobile Fortify」を使用していることを認めた。このアプリは連邦政府のデータベースと接続しており、路上で出会った人の顔や指紋を、その場ですぐに照合できる。従来は書類の提示で行われてきた本人確認が、スマートフォンで身体の特徴を読み取る形に置き換わりつつある。<span class="more-text" id="more-6" hidden>イリノイ州とシカゴ市は、このアプリが現場で10万回以上使用されたとして訴訟を提起している。米国市民が誤って拘束された事例も報告されているという。本人確認が「書類の提示」から「身体そのもののデータベース照合」へ移ると、間違った照合結果が出たときの不利益は、照合される側の人が負う形になりやすい。照合に使われるデータベースの統合範囲が広がるほど、「市民であること」の証明が個人側の負担になっていく構造が強まる。</span></p>
-          <button class="read-more" type="button" aria-expanded="false" aria-controls="more-6">続きを読む</button>
-        
-          <p class="original"><a href="https://portal.tds.net/news/read/article/the_associated_press-masked_agents_face_scans_and_a_question_are_you_a-ap/vendor/The%20Associated%20Press" target="_blank" rel="noopener noreferrer">元記事を読む</a></p>
-          <aside class="kurata" aria-label="倉田くんのひと言">
-            
-      <span class="face" role="img" aria-label="倉田くんの心配顔">
-        <svg viewBox="0 0 104 104" aria-hidden="true" focusable="false">
-          <circle cx="52" cy="52" r="47" fill="#f4c7a1"/>
-          <path d="M8 48c2-31 22-45 45-45 25 0 42 15 43 42-13-18-25-25-43-25-18 0-32 8-45 28Z" fill="#26324a"/>
-          <path d="M73 18h23v50H84c-8-14-12-31-11-50Z" fill="#64748b" opacity=".9"/>
-          <path d="M28 47l17-7M76 40l-16 7" fill="none" stroke="#26324a" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="37" cy="57" r="4.5" fill="#172033"/>
-          <circle cx="68" cy="57" r="12" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-          <circle cx="68" cy="57" r="6" fill="#22ff88"/>
-          <circle cx="68" cy="57" r="2.4" fill="#ecfdf5"/>
-          <path d="M80 57h13M68 45V31M68 82V69" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-          <path d="M39 83q13-9 27 0" fill="none" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
-          <path d="M18 72h12M74 88h14" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </span>
-    
-            <div>
-              <p class="kurata-label">倉田くんのひと言</p>
-              <p>スマホで顔をかざせば『市民かどうか』が分かるって、間違えられた人の話を読むと怖いよね。機械の判定ミスのツケを、普通の人が払うのは割に合わないよ。</p>
-            </div>
-          </aside>
-        </div>
-      </article>
-    
-
-      <article class="article" data-category="監視" data-id="7">
-        
-      <figure class="visual" aria-label="監視を象徴するカメラと視線のイラスト">
-        <svg viewBox="0 0 600 256" role="img" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="bg-7" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#164e63"/>
-              <stop offset="1" stop-color="#07111f"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="256" fill="url(#bg-7)"/>
-          <circle cx="456" cy="120" r="6" fill="#67e8f9" opacity="0.16"/><circle cx="423" cy="137" r="13" fill="#67e8f9" opacity="0.24"/><circle cx="390" cy="154" r="7" fill="#67e8f9" opacity="0.32"/><circle cx="357" cy="171" r="14" fill="#67e8f9" opacity="0.40"/><circle cx="324" cy="188" r="8" fill="#67e8f9" opacity="0.16"/><circle cx="291" cy="205" r="15" fill="#67e8f9" opacity="0.24"/><circle cx="258" cy="222" r="9" fill="#67e8f9" opacity="0.32"/>
-          
-          <circle cx="300" cy="128" r="72" fill="none" stroke="#67e8f9" stroke-width="5"/>
-          <circle cx="300" cy="128" r="34" fill="#67e8f9" opacity=".9"/>
-          <circle cx="300" cy="128" r="13" fill="#07111f"/>
-          <path d="M92 128 Q300 8 508 128 Q300 248 92 128Z" fill="none" stroke="#e0f2fe" stroke-width="3" opacity=".72"/>
-          <path d="M300 56v-28M300 228v-28M228 128h-28M400 128h-28" stroke="#67e8f9" stroke-width="5" stroke-linecap="round"/>
-        
-        </svg>
-        <figcaption>イメージ画像（イラスト）— 実際の報道写真ではありません</figcaption>
-      </figure>
-    
-        <div class="article-main">
-          <div class="meta">
-            <span class="category">監視</span>
-            <time datetime="2026-01-24">2026年1月24日</time><span class="date-note">（2026-01-24受理、オンライン公開）</span>
-            <span class="source">Scientific Reports（査読誌）</span>
-          </div>
-          <h2>学習者の感情を推定するAIの研究——顔・音声・テキストから感情状態を読み取る</h2>
-          
-          <p class="body-text"><strong>要約：学習者の顔の表情や声、テキストから感情の状態を推定し学習支援に活かすAIの研究が発表された。研究チームは既存の感情認識データセットでモデルの有効性を検証し、学習成果の向上につながると主張している。</strong><br>Wuらの研究チームは、学習者の顔の表情、発話（話し方や声）、テキスト入力を組み合わせて、その人の感情の状態を推定し、学習支援に活かす仕組みを学術誌「Scientific Reports」に発表した。この仕組みは「マルチモーダル深層学習」と呼ばれる、複数の種類の情報をAIにまとめて学習させる技術を使っている。マルチモーダルとは、画像・音声・文章といった異なる種類の情報を組み合わせることを指す。<span class="more-text" id="more-7" hidden>研究チームは、感情認識のための既存のデータセット（AffectNet、IEMOCAPなど）を使ってモデルの有効性を検証した。そのうえで、この仕組みが学習成果の向上につながると主張している。つまり、授業中の「退屈そう」「困っている」といった内面の状態まで、機械が読み取ることを目指す研究だ。こうした感情推定を、教育現場の標準的な機能として組み込んでいく方向が示されている。一方で、EUのAI法は職場や教育の現場での感情推論を原則として禁止しており、技術の普及と規制の整備の進み方の差が論点になっている。</span></p>
-          <button class="read-more" type="button" aria-expanded="false" aria-controls="more-7">続きを読む</button>
-        
-          <p class="original"><a href="https://doi.org/10.1038/s41598-026-37750-1" target="_blank" rel="noopener noreferrer">元記事を読む</a></p>
-          <aside class="kurata" aria-label="倉田くんのひと言">
-            
-      <span class="face" role="img" aria-label="倉田くんの眠そう顔">
-        <svg viewBox="0 0 104 104" aria-hidden="true" focusable="false">
-          <circle cx="52" cy="52" r="47" fill="#f4c7a1"/>
-          <path d="M8 48c2-31 22-45 45-45 25 0 42 15 43 42-13-18-25-25-43-25-18 0-32 8-45 28Z" fill="#26324a"/>
-          <path d="M73 18h23v50H84c-8-14-12-31-11-50Z" fill="#64748b" opacity=".9"/>
-          <path d="M28 45q9 5 18 0M58 45q9 5 18 0" fill="none" stroke="#26324a" stroke-width="4" stroke-linecap="round"/>
-          <path d="M29 58q8 6 16 0" fill="none" stroke="#172033" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="68" cy="57" r="12" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-          <circle cx="68" cy="57" r="6" fill="#22ff88"/>
-          <circle cx="68" cy="57" r="2.4" fill="#ecfdf5"/>
-          <path d="M80 57h13M68 45V31M68 82V69" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-          <path d="M42 80q10 5 21 0" fill="none" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
-          <path d="M18 72h12M74 88h14" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </span>
-    
-            <div>
-              <p class="kurata-label">倉田くんのひと言</p>
-              <p>授業中の顔や声から気持ちを読み取るAIかあ。眠い日に限って『集中してません』ってバレる未来が見える…。学生の味方なのか監視役なのか、際どいところだね。</p>
-            </div>
-          </aside>
-        </div>
-      </article>
-    
-    </section>
-
-    <section class="policy" aria-labelledby="policy-title">
-      <h2 id="policy-title">情報元の基準</h2>
-      <p>主要メディア、査読誌、大学・公的研究機関、政府・議会などの公式発表など、信頼できる情報元で実在と内容を確認できた記事だけを収録します。</p>
-      <p>SNS投稿、個人ブログ、まとめサイト、出典を確認できない情報は使いません。各記事の画像はテーマを象徴するイラストであり、実際の報道写真ではありません。</p>
-    </section>
-  </main>
-
-  <footer>
-    <p>各記事の詳細は、元記事リンク先でご確認ください。</p>
+  <section id="list" aria-label="収録アイテム一覧"></section>
+  <footer class="policy">
+    <h2 class="doc-serif">情報元の基準</h2>
+    <p>この資料庫に収録するのは、実在確認（タイトル・媒体・発行日・URL）が取れたものだけです。情報元は以下に限定しています。</p>
+    <ul>
+      <li>主要メディア：Reuters、AP、AFP、Bloomberg、BBC、The Guardian、NHK、日本経済新聞など</li>
+      <li>査読誌：Nature、Science等の査読付き学術誌</li>
+      <li>大学・公的研究機関・政府機関・国際機関の公式発表</li>
+    </ul>
+    <p class="spaced dim">SNS、個人ブログ、まとめサイト、出典不明の記事、プレプリントは使用しません。各アイテムには媒体名・発行日・元記事へのリンクを明記し、本文は冒頭に「要約：」で始まる2文の要約を太字で置き、改行を挟んでその後に事実の説明が続き、感想である「倉田くんのひと言」は本文と分けて記録します。</p>
+    <p class="spaced dim">各記事の画像は、テーマを象徴するAI生成のイラスト（イメージ画像）であり、実際の報道写真ではありません。</p>
   </footer>
+</div>
+<noscript><p style="padding:1rem">このページの表示にはJavaScriptが必要です。</p></noscript>
+<script>window.__STATIC_DATA__ = {"items":[{"id":20,"headline":"米民主党、AI規制の本格化を狙う——「キル・スイッチ」を含む連邦安全基準案が浮上","originalTitle":"Beyond Nvidia, Democrats set their sights on preventing AI’s worst harms（AP通信）","sourceName":"AP通信","publishedDate":"2026-12-04","dateNote":null,"url":"https://www.kxl.com/beyond-nvidia-democrats-set-their-sights-on-preventing-ais-worst-harms/","body":"要約：米民主党が、連邦の安全基準や「キル・スイッチ」の保持を含むAI規制の本格化を目指している。背景にはAIが人間の統制を離れることへの懸念の強まりがあり、APとNORCの調査では米国民の64％がAIの発展は「速すぎる」と答えている。\nAP通信は2026年12月4日、来年議会の主導権を取り戻すことを目指す民主党が、連邦レベルでのAI規制に本格的に取り組む構えだと報じた。背景には、最先端のAIモデルが複雑な課題を自律的に解くようになる一方、無許可のサイバー攻撃を行う事例も報じられ、人間の統制を離れることへの懸念が強まっていることがある。議会では、連邦の安全基準の設定が検討されている。最先端モデルの継続的な独立評価や、事故報告の義務化も案に含まれている。高リスクモデルへの透明性ルール（中身や判断の過程を明らかにする決まり）も検討されている。一部の議員は、侵害が起きた際に企業が自社のシステムを止められる「キル・スイッチ」の保持も求めている。キル・スイッチとは、緊急時にシステムを止めるための仕組みのことだ。これに対し、2026年9月に大手AI企業の経営者らがトランプ大統領と結んだ合意は、内部・外部の監査を中心とする自主的な取り組みだった。つまり、企業の自主性に任せる方式から、法律で義務付ける方式への転換が目指されていることになる。APとNORCが9月に行った世論調査では、米国民の64％がAIの発展は「速すぎる」と答えている。","comment":"AIに『止まれ』ボタンが要るって、僕の右目にも付いてるのか気になってきたよ。便利な相棒ほど、止め方を決めておくのは大事だよね。","mood":"wry","category":"AI統治","imagePath":"assets/item-20.webp"},{"id":21,"headline":"米上院議員、AI企業内に独立監視員を置く「MONITOR法案」を提出","originalTitle":"NEWS: Sen. Schiff Introduces Major AI Safety Package to Place Guardrails on Frontier Development（米上院議員公式発表）","sourceName":"米上院議員アダム・シフ事務所（公式発表）","publishedDate":"2026-12-03","dateNote":null,"url":"https://www.schiff.senate.gov/news/press-releases/news-sen-schiff-introduces-major-ai-safety-package-to-place-guardrails-on-frontier-development/","body":"要約：米上院議員が、AI企業内に政府の独立監視員を常駐させることなどを盛り込んだ「MONITOR法案」を提出した。法案は、重大な安全事故の24〜72時間以内の報告義務や、違反への1日あたり最大100万ドルの民事罰も盛り込んでいる。\n米国のアダム・シフ上院議員は2026年12月3日、最先端AIの開発に法的拘束力のある歯止めをかける「MONITOR法案」を提出したと発表した。法案は商務省に「AI保証局」を新設することを盛り込んでいる。開発企業には、危険な能力への接近を示す基準や、開発を止める条件を記した安全計画の提出が求められる。さらに、政府が割り当てる独立した監視員を企業内に常駐させ、内部システムへの継続的なアクセスを認める仕組みも盛り込まれている。公開前には、独立テストを行うことが求められる。対象となる重大リスクは、化学・生物・放射線・核兵器、サイバー攻撃、AIによる自動研究、統制の喪失といったものに限られる。そのうえで、連邦政府の承認を得ることが公開の条件になる。重大な安全事故は24〜72時間以内の報告が義務付けられ、違反には1日あたり最大100万ドルの民事罰が科される。差し迫った重大な危害の恐れがある場合、当局は学習の停止や公開済みモデルの回収を命じることもできる。","comment":"会社の中にずっと見張りの人がいるって、授業参観が毎日あるみたいで落ち着かないなあ。でも僕みたいな機械混じりが暴走しないためなら、見守りはありがたいかも。","mood":"wry","category":"AI統治","imagePath":"assets/item-21.webp"},{"id":22,"headline":"体内で正確に遺伝子を挿入するCRISPR補助技術、マウスで血液凝固を回復","originalTitle":"Enabling CRISPR-mediated homology-directed repair in somatic cells in vivo（Nature、査読論文）","sourceName":"Nature（査読論文）","publishedDate":"2026-12-02","dateNote":null,"url":"https://www.nature.com/articles/s41586-026-11360-3","body":"要約：遺伝子の正確な挿入を助ける補助技術により、マウスの体内で血液凝固の回復が確認された。血友病Bのマウスでは、従来方式の約60分の1のウイルス量で血液凝固の回復が得られたという。\n学術誌「Nature」に2026年12月2日、体の中で遺伝子を正確に書き換える技術の成果が発表された。狙った場所に遺伝子をきれいに挿入する「相同組換え修復」という仕組みは、正確な反面、分裂を止めた細胞ではほとんど働かないという弱点があった。相同組換え修復とは、設計図となるDNAの並びを手本にして、狙った場所へ正確に遺伝子を組み込む修復の仕組みのことだ。研究チームはこの修復を助ける「HDRブースター」という補助の仕組みを作った。細胞実験では、正確な遺伝子挿入が約20倍に増えた。マウスの体内では、休止状態の肝細胞の約30％で、挿入した人間の血液凝固因子の遺伝子が働くことが確認された。血液凝固因子とは、血を固める働きをするタンパク質のことだ。血友病B（血液が固まりにくくなる病気）のマウスでは、従来方式の約60分の1のウイルス量で血液凝固の回復が得られたという。遺伝子への悪影響の増加は検出されなかったとされる。ただし、これはまだ細胞とマウスでの段階であり、人への治療として使えるかどうかは今後の検証が必要だ。","comment":"体の設計図を後から直せるって、僕の部品交換みたいでちょっと親近感が湧くよ。まだマウスの話らしいけど、未来の治療の選択肢が増えるのは素直にすごいな。","mood":"impressed","category":"脳・身体","imagePath":"assets/item-22.webp"},{"id":14,"headline":"ECB、デジタルユーロの進捗報告を公表——2027年後半にパイロット開始の見通し","originalTitle":"ECB publishes first progress report on the current digital euro preparation phase（欧州中央銀行プレスリリース）","sourceName":"欧州中央銀行（ECB）","publishedDate":"2026-12-02","dateNote":null,"url":"https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261202~8d3afd2a05.en.html","body":"要約：欧州中央銀行がデジタルユーロの進捗報告を公表し、2027年後半に試験運用を始める見通しを示した。ただし実際の発行には関連法案の成立が前提で、プライバシーの保護や一人あたりの保有上限をめぐる協議が続いている。\n欧州中央銀行（ECB）は2026年12月2日、デジタルユーロの準備フェーズに関する第1回進捗報告を公表した。デジタルユーロとは、中央銀行が発行するデジタル通貨のことだ。計画では、2027年後半にパイロット（試験的な運用）を開始する見通しだ。パイロットには、ユーロシステム（ユーロ圏の中央銀行の仕組み）の職員と、36の決済サービス事業者が参加する。あわせて、暫定的なルールブック（利用ルールをまとめた文書）の更新も進められている。ただし、実際に発行するには、関連する法案が成立することが前提となる。欧州議会と理事国（加盟国の政府）の間では、プライバシーの保護や、一人あたりの保有上限をめぐって協議が続いている。保有上限とは、一人が持ちすぎないよう金額に上限を設ける仕組みのことだ。現金のような匿名性（誰が使ったか分からない性質）を残す設計にするのか、取引の記録を発行する側が把握できる設計にするのかが、大きな論点になっている。この設計の違いが、そのまま「お金の動きをどこまで把握できるか」という監視可能性の上限を決めることになる。","comment":"現金って、誰にも見られずに使えるのが地味にすごいところだと思うんだ。デジタルになると便利な反面、その『見られない自由』をどこまで残すかで揉めてるらしい。僕の右目も常時オンラインだから、気持ちは分かるなあ。","mood":"wry","category":"デジタルID・通貨","imagePath":"assets/item-14.webp"},{"id":25,"headline":"ジャマイカ、ドル連動ステーブルコインの利用にCBDCへの交換を義務付ける法案を準備","originalTitle":"Jamaica is preparing new stablecoin 'off-ramp' law（Reuters）","sourceName":"Reuters","publishedDate":"2026-12-01","dateNote":null,"url":"https://www.lapost.com/content/jamaica-is-preparing-new-stablecoin-off-ramp-law","body":"要約：ジャマイカが、ドル連動ステーブルコインを国内で使う際に中央銀行デジタル通貨への交換を求める法律を準備している。中央銀行総裁は、ステーブルコインが金融政策への大きな脅威になるとして、法律にCBDCへの「出口」を組み込むと説明した。\nReutersは2026年12月1日、ジャマイカがドルに連動するステーブルコインの保有者に、国内で使うか引き出す際に中央銀行デジタル通貨「JAM-DEX」への交換を求める法律を準備していると報じた。ステーブルコインとは、ドルの価値に合わせて価格を保つよう設計されたデジタル通貨のことだ。中央銀行デジタル通貨（CBDC）とは、国の中銀が発行するデジタルのお金のことである。ジャマイカ中央銀行のラングリン総裁が同日に明らかにした。同国議会は最近、仮想資産サービス事業者に関する法律も承認している。JAM-DEXは2022年に導入された、中央銀行が発行するデジタル通貨だ。総裁は、ステーブルコインが金融政策と通貨の交換可能性への大きな脅威になると述べ、法律にCBDCへの「出口」を組み込むと説明した。個人の財布や海外プラットフォームで保有され続けると、不透明な並行通貨制度や「静かなドル化」を招くとの懸念も示された。「静かなドル化」とは、表向きの制度とは別に、実質的にドルの仕組みへ移っていくことを指す。総裁は外国預金の保有自体に問題はないとしつつ、国内金融制度の外に置くべきではないと述べている。","comment":"お金を使う前に一度『国の窓口』を通らないといけないって、便利さと管理の綱引きだね。僕なら手数料がいくらかかるのか、まずそこが気になっちゃうな。","mood":"wry","category":"デジタルID・通貨","imagePath":"assets/item-25.webp"},{"id":24,"headline":"ショッピングモール運営会社、CCTV映像をAI解析して客の動きを再識別へ","originalTitle":"Mall operator Westfield to use CCTV data on shoppers to drive growth（Reuters）","sourceName":"Reuters","publishedDate":"2026-12-01","dateNote":null,"url":"https://www.devdiscourse.com/article/international/4014507-mall-operator-westfield-to-use-cctv-data-on-shoppers-to-drive-growth?amp","body":"要約：モール運営会社URWが、防犯カメラ映像をAIで解析し、客の動きをカメラをまたいで再識別する技術を欧州と米国の65施設に展開する。同社は、顔認証や機微なデータは処理・保存せず、EUの規制に適合しているとしている。\nReutersは2026年12月1日、ショッピングモール「ウェストフィールド」の運営会社URWが、防犯カメラ（CCTV）の映像をAIで解析する技術を展開すると報じた。対象は欧州と米国の65施設だ。年間9億回を超える来訪の映像から、年齢や性別、訪れた店といった特徴で客を分類するという。最高経営責任者は、衣服や体形、歩き方をもとに、客がモール内をどう移動したかをカメラをまたいで再識別できると説明した。再識別とは、顔が分からなくても、姿かたちの特徴で「同じ人だ」と結び付けることを指す。同社は、顔認証や機微なデータは処理・保存せず、EUの規制に適合しているとしている。展開は欧州から始まり、2027年前半には米国の2施設で試験が行われる予定だ。初期導入では店舗の賃貸交渉が速まり、新規契約の価格が平均14％上がったとされる。ブランド企業へのデータ販売も新たな収益源になりうると同社は述べている。つまり、防犯カメラの映像が、客の動きを分析して商売に使うデータへと、用途を広げていることになる。","comment":"モールをぶらぶらしただけで『あの店とあの店に行った人』って覚えられるの、ちょっと恥ずかしいなあ。僕の寄り道の癖まで家賃の交渉材料になるなんて、油断できないよ。","mood":"wry","category":"監視","imagePath":"assets/item-24.webp"},{"id":23,"headline":"豪ホームセンター大手、来店客全員の顔を照合する仕組みを全国展開へ","originalTitle":"Biometric scanning hardware shoppers 'disproportionate'（AAP）","sourceName":"AAP（Australian Associated Press）","publishedDate":"2026-12-01","dateNote":"運用開始は2027年初め予定","url":"https://aapnews.aap.com.au/news/bunnings-to-scan-shoppers-with-facial-recognition-tech","body":"要約：豪ホームセンター大手バニングスが、問題を起こした人物のリストと来店客全員の顔を照合する仕組みを2027年初めから導入する。一致しなかった画像と生体情報は2秒以内に削除され、リストへの掲載期間は再犯がなければ24か月とされる。\nオーストラリア最大のホームセンター大手バニングスは2026年12月1日、店舗で「深刻な危害」を起こした人物のリストを作成し、2027年初めから来店客と照合すると発表した。専用カメラが客の顔を撮影して生体情報の型に変換し、リストと照らし合わせる仕組みだ。生体情報の型とは、顔の特徴を数値化したもののことだ。一致しなかった画像と生体情報は2秒以内に完全に削除されると同社は説明している。警告が出た場合の画像も、72時間後に削除されるという。リストへの掲載期間は、再犯がなければ24か月とされる。同社は2026年早い時期に、暴力や窃盗から従業員と客を守る限定的な目的での使用を認める審判所の判断を得ている。これは、以前の試行がプライバシー法に違反したとする当局の判断を覆すものだった。一方、専門家からは、少数のリスト対象者のために大勢の客が生体情報を差し出すのは不釣り合いだとの指摘が出ている。同社によれば、2021年7月から2026年6月の暴力・攻撃的行為の28％は、繰り返し問題を起こす人物によるものだった。","comment":"ホームセンターに入るたび顔チェックされたら、僕は毎回『怪しい学生』として止められそうで心配だよ。悪いことをしてなくても見られてる感じは、やっぱり落ち着かないなあ。","mood":"worried","category":"監視","imagePath":"assets/item-23.webp"},{"id":15,"headline":"Neuralink、脳インプラントの初の本格臨床試験（ピボタル試験）でFDA承認を取得","originalTitle":"Neuralink receives FDA approval for brain implant trial in ALS patients（Engadget）","sourceName":"Engadget","publishedDate":"2026-11-26","dateNote":"Neuralinkの発表は2026-11-25","url":"https://www.engadget.com/2329008/neuralink-receives-fda-approval-for-brain-implant-trial-in-als-patients/","body":"要約：Neuralinkが、脳インプラントの本格的な臨床試験を米国で始める承認をFDAから得た。対象はALSによる重度のまひがある成人で、思考だけでデジタル機器を操作できるかを検証する。\nNeuralinkは2026年11月25日、脳に埋め込むタイプのブレイン・コンピュータ・インターフェース（BCI）について、米国で初となるピボタル試験「LINK」を始める承認を、FDAから得たと発表した。BCIとは、脳の信号を読み取って機械を操作する技術のことだ。FDAは、米国の医薬品や医療機器などを審査する機関である。ピボタル試験とは、製品として販売する承認を得るための、本格的な臨床試験のことだ。対象は、ALS（筋萎縮性側索硬化症）によって重度のまひがある成人で、思考だけでデジタル機器を操作できるかを検証する。これまでに、米国、カナダ、英国の初期試験で30人を超える人が、同社の「N1」インプラント（埋め込み装置）を受けている。参加者の募集も始まっている。BCIが「実験」の段階から「医療製品」へ移っていく転換点となる動きだ。脳信号という最も私的なデータの収集・保存・利用範囲について、医療目的の同意の枠を超えた取り決めはまだ整っていない点が、長期的な論点になる。","comment":"考えただけで機械が動くって、僕の体みたいな話が『実験』から『治療』に格上げされつつあるんだね。サイボーグの先輩として、ちょっと誇らしいかも。","mood":"impressed","category":"脳・身体","imagePath":"assets/item-15.webp"},{"id":3,"headline":"ロンドン警視庁、警察官のスマホで顔認証照合を行う「OIFR」を試験導入","originalTitle":"Met expands use of facial recognition technology on officers' smartphones（Engineering and Technology Magazine／IET）","sourceName":"Engineering and Technology Magazine（IET）","publishedDate":"2026-11-20","dateNote":null,"url":"https://eandt.theiet.org/2026/11/20/met-expands-use-facial-recognition-technology-officers-smartphones","body":"要約：ロンドン警視庁が、警察官のスマートフォンで顔写真を撮り留置画像データベースと照合する仕組みの試験運用を始めた。試験は6か月間で、訓練を受けた100人の警察官がロンドンのパトロールと留置施設で使用する。\nロンドン警視庁は、警察官のスマートフォンで顔写真を撮影し、留置画像データベースと照合できる仕組み「OIFR」の試験運用を始めた。OIFRは「Operator Initiated Facial Recognition」の略で、警察官がその場で照合を開始するタイプの顔認証を指す。留置画像データベースとは、逮捕時などに撮影された顔写真を集めたものだ。試験は6か月間で、訓練を受けた100人の警察官が使用する。使用する場所は、ウェストミンスターのパトロールと、ブリクストン、クロイドンの留置施設だ。対象は、身元確認を拒む人物や、指名手配中の人、行方不明者などに限られると説明されている。これまでの顔認証は固定カメラや専用車両が中心だったが、この仕組みでは個々の警察官の携帯端末が照合の入口になる。その分、照合が行われる場面はあらゆる職務質問の場面に広がりうる。対象が本当に限定されるかどうかは、利用記録を後から検証できるかどうかにかかっている。","comment":"警察官のスマホでその場で顔チェックかあ。職務質問のハードルが下がりすぎると、僕みたいな見た目の学生は毎回止められそうで心配だよ。","mood":"worried","category":"監視","imagePath":"assets/item-3.webp"},{"id":1,"headline":"香港、AI顔認証をCCTV網全体に展開——「SmartView」で公共空間監視を本格化","originalTitle":"Hong Kong rolls out AI facial recognition across CCTV network（AFP通信、TechXplore掲載）","sourceName":"AFP通信（TechXplore掲載）","publishedDate":"2026-11-16","dateNote":null,"url":"https://techxplore.com/news/2026-11-hong-kong-ai-facial-recognition.html","body":"要約：香港警察が、監視カメラシステム「SmartView」にAI顔認証機能を本格導入し、カメラは2028年までに6万台へ増やされる計画だ。警察によれば、2024年以降に設置された約5,000台のカメラが、約2,200件の事件解決と2,800人を超える逮捕につながったという。\n香港警察は2026年11月16日、監視カメラシステム「SmartView」にAI顔認証機能を本格導入したと発表した。SmartViewは、市内に設置された防犯カメラの映像を集めて管理する仕組みで、そこに顔認証が組み合わされた。顔認証とは、カメラに映った顔の特徴をあらかじめ登録されたデータと照らし合わせ、その人が誰かを機械が判別する技術である。警察によれば、2024年以降、市内には約5,000台のCCTV（防犯カメラ）が設置されてきた。警察は、このカメラ網が約2,200件の事件解決と2,800人を超える逮捕につながったと説明している。立法会（香港の議会）に提出された文書によれば、カメラは2028年までに60,000台まで増やされる計画で、現在のおよそ12倍の規模になる。増設されたカメラは、群衆の監視や車のナンバープレートの読み取り、容疑者の追跡などに使われることが想定されている。顔の照合が一部の拠点ではなく都市全体のカメラ網に常時組み込まれると、街を歩く人の顔が日常的にチェックされる仕組みになる。導入の目的は治安維持だが、照合の対象範囲が容疑者から群衆一般へ広がるかどうかは、制度の変更ではなく運用の変更だけでも進みうる点が論点となる。","comment":"街のカメラが6万台って、もう『見られてるかも』じゃなくて『常に見られてます』だよね。僕の右目が街全体に増殖したみたいで、正直ちょっと落ち着かないなあ。","mood":"surprised","category":"監視","imagePath":"assets/item-1.webp"},{"id":17,"headline":"体内で直接遺伝子を書き換える塩基編集、霊長類で長期効果を確認——初のヒト試験も進行中","originalTitle":"In Vivo CRISPR Base Editing of ANGPTL3 for Durable Lipid Lowering（Nature、査読論文）","sourceName":"Nature（査読論文）","publishedDate":"2026-11-06","dateNote":null,"url":"https://doi.org/10.1038/s41586-026-11233-9","body":"要約：体内で直接遺伝子を書き換える塩基編集で、霊長類において標的タンパク質の減少効果が3年間続くことが確認された。1回の投与で標的タンパク質が90％を超えて減り、その効果は3年間続いたという。\nMizoguchiらの研究チームは、脂質（血液中の脂肪分）の代謝に関わる「ANGPTL3」という遺伝子を、体の中で直接書き換える手法について、霊長類（サル類）での成果を学術誌「Nature」に発表した。使われたのは「塩基編集」という、遺伝子の文字を1文字単位で書き換える技術だ。体外で細胞を取り出して編集してから戻す従来のやり方と違い、体内で直接編集する点が新しい。1回の投与で、標的となるタンパク質が90％を超えて減ったという。その効果は3年間続いたとされる。すでに、人間を対象とする初めての臨床試験も進められている。体内で直接、しかも元に戻せない形で遺伝子を書き換える技術が、治療として実用化に近づいている。治療として定着するにつれ、適用範囲をどこまで広げるのか（予防や、それ以外の目的への応用を認めるのか）の線引きが、制度の課題になる。あわせて、治療を受けられるかどうかで格差が生じる点も、構造的な論点として挙げられている。","comment":"体の中で直接遺伝子を書き換えて、効果が3年続くって。体の『書き換え』は僕の専門分野（？）だけど、人間の体もアップデートできる時代になってきたんだなあ。","mood":"impressed","category":"脳・身体","imagePath":"assets/item-17.webp"},{"id":2,"headline":"英国、警察の顔認証に専用法と独立監視機関を新設——ライブ顔認証バンは3倍に","originalTitle":"Stronger laws for police using facial recognition technology（英国政府発表／英国議会・内務省書面回答で確認）","sourceName":"英国政府発表／英国議会・内務省書面回答","publishedDate":"2026-11-04","dateNote":"発表日。議会書面回答は2026-11-19・2026-12-01","url":"https://questions-statements.parliament.uk/written-questions/detail/2026-11-23/45485","body":"要約：英国政府が、警察の顔認証に専用の法的枠組みと独立した監視機関を設け、ライブ顔認証バンを3倍に増やすと発表した。あわせて、イングランドとウェールズでライブ顔認証バンを3倍に増やすため、1,100万ポンドが投じられる。\n英国内務省は2026年11月4日、警察による顔認証技術の使用について、専用の法的枠組みと独立した規制・監視機関を設けると発表した。顔認証の使い方を一般の法律まかせにせず、専用のルールと、警察から独立して見張る機関を用意するという内容だ。あわせて、イングランドとウェールズでライブ顔認証バンを3倍に増やすため、1,100万ポンドを投じるという。ライブ顔認証バンとは、街頭で通行人の顔をその場でデータベースと照合する専用車両のことだ。ロンドンのクロイドン地区で行われた常設型のライブ顔認証の試行では、173件の逮捕と、犯罪の10.5％減少が報告されている。政府は2026年春の白書（政策の方向性を示す公式文書）の公表と、2026年末までの法案提出を目指している。専用のルールを作ることは、使い方に歯止めをかける意味を持つ。一方で、顔認証による公道での本人確認が、例外的な捜査手法から、制度に組み込まれた通常業務へと位置づけられていく動きでもある。監視機関がどれだけ独立しているか、照合に使うデータベースの範囲がどこまでかが、実際の歯止めの強さを左右することになる。","comment":"カメラを増やすだけじゃなくて、見張る側を見張る役所まで作るんだ。仕組みにブレーキもセットで付ける感じ、ちょっと感心しちゃった。","mood":"impressed","category":"監視","imagePath":"assets/item-2.webp"},{"id":18,"headline":"遺伝子編集治療の治験で少年が死亡——免疫反応による重篤な有害事象","originalTitle":"Boy dies in trial of pioneering gene-editing drug（Nature誌ニュース）","sourceName":"Nature（ニュース）","publishedDate":"2026-10-27","dateNote":null,"url":"https://doi.org/10.1038/d41586-026-03449-6","body":"要約：中国の遺伝子編集治療の臨床試験で、投与を受けた少年が免疫反応による重篤な有害事象で死亡した。死因は、身体を守る仕組みが過剰に働く壊滅的な免疫反応とされる。\n学術誌「Nature」の報道によれば、中国のHuidaGene Therapeuticsが開発した遺伝子編集治療の臨床試験（治験）で、投与を受けた少年が死亡した。対象は、デュシェンヌ型筋ジストロフィー（筋肉が徐々に弱っていく病気）向けの治療だった。死因は、壊滅的な免疫反応（身体を守る仕組みが過剰に働いてしまう反応）とされる。治療の効果も限定的だったという。これに関連して、中国では別の遺伝子編集の治験で子どもが死亡した研究者が解雇される事例も、2026年11月に報じられている。身体に元に戻せない変更を加える技術では、効果がはっきりしない一方で、リスクの負担は治療を受ける側に偏りやすい。開発する側には開発を急ぐ動機があり、リスクを負うのは被験者側だという非対称さが、こうした技術にはつきまとう。治験の管理体制や情報の公開が不十分なまま開発競争が先行することの危うさを示す事例だ。","comment":"新しい治療に希望がある分、こういう事故のニュースは重いよ。技術の速さに安全確認が追いついてない感じがして、体をいじる側の人間として他人事じゃないな。","mood":"worried","category":"脳・身体","imagePath":"assets/item-18.webp"},{"id":12,"headline":"カリフォルニア州、「ロボ・ボス禁止法」を制定——AIだけの判断による解雇・懲戒を禁止、感情推論型の職場監視も制限","originalTitle":"Newsom Signs McNerney's 'No Robo Bosses Act of 2026,' Requiring Human Oversight of AI in the Workplace（カリフォルニア州上院議員事務所公式発表）","sourceName":"カリフォルニア州上院議員事務所（公式発表）","publishedDate":"2026-09-30","dateNote":null,"url":"https://sd05.senate.ca.gov/news/newsom-signs-mcnerneys-no-robo-bosses-act-2026-requiring-human-oversight-ai-workplace","body":"要約：カリフォルニア州が、AIだけの判断による解雇や懲戒を禁じる「ロボ・ボス禁止法」を制定した。あわせて人間による監督と検証、労働者への事前通知が義務付けられ、2027年7月1日から施行される。\nカリフォルニア州のニューサム知事は2026年9月30日、「No Robo Bosses Act of 2026（SB 947）」という法律に署名した。この法律は、雇用主（会社側）が自動意思決定システムだけに頼って労働者を解雇したり懲戒したりすることを禁じるものだ。自動意思決定システム（ADS）とは、人に代わって判断を行うAIなどの仕組みのことで、懲戒とは職場での罰にあたる処分のことだ。あわせて、人間による監督と検証を行うこと、労働者へ事前に知らせることが義務付けられる。この法律は2027年7月1日から施行される。同じ日に署名された別の法律AB 1883は、従業員の感情の状態を推し量ったり、神経データ（脳や神経に関するデータ）を集めたりするAIによる職場監視を制限するものだ。AB 1883は2027年1月1日から施行される。2つの法律に共通するのは、「最後は人間が確認する」という歯止めを、AIによる労働者の評価や監視に組み込む点だ。AIによる評価や選別が、法律で規制しなければならないほど職場に広がっていることの裏返しともいえる。","comment":"クビの通告は、さすがにロボットじゃなくて人間から言われたいよね。『最後は人間が確認』って当たり前みたいで、法律にしないと守られないのが今っぽいなあ。","mood":"smirk","category":"スコアリング","imagePath":"assets/item-12.webp"},{"id":19,"headline":"国連の自律型兵器協議、拘束力のない文書で合意——規制交渉への道筋と定義の希薄化","originalTitle":"States reach agreement at autonomous weapons talks in Geneva（Reuters）","sourceName":"Reuters","publishedDate":"2026-09-05","dateNote":null,"url":"https://www.reuters.com/world/states-reach-agreement-autonomous-weapons-talks-geneva-2026-09-05/","body":"要約：国連の枠組みの協議で、自律型兵器に関する拘束力のない文書に128か国が合意した。ただしこの文書に法律としての拘束力はなく、人権団体からは定義などが最終段階で大幅に弱められたとの批判も出ている。\n特定通常兵器使用禁止制限条約（CCW）という国際的な枠組みの締約国128か国は、2026年9月、ジュネーブで開かれた協議で、自律型兵器に関する文書に合意した。この文書は、将来の国際ルールへの道筋となりうるものと位置づけられている。自律型兵器とは、人間が細かく指示しなくても、標的の選定や攻撃の判断を機械が行う兵器のことだ。ただし、この文書に法律としての拘束力はない。人権団体「Stop Killer Robots」は、自律型兵器の定義や、市民への危害を減らすための策が、協議の最終段階で大幅に弱められたと批判した。米国やロシアは、国際的に拘束力のある規則よりも、各国がそれぞれガイドライン（指針）を設けるやり方を志向したとされる。「人間による有意な統制」（人間が実質的に判断に関与すること）を誰がどう担保するかが曖昧なまま、技術の実装だけが先に進む構図が続いている。","comment":"話し合いの結論が『拘束力なし』って、提出期限が『目安』みたいな頼りなさだよね。決めるはずの人間が決めきれない間に、機械のほうが先に進んでいく感じがするなあ。","mood":"wry","category":"軍事","imagePath":"assets/item-19.webp"},{"id":8,"headline":"EUのAI法、執行フェーズに突入——「社会スコアリング」等の禁止行為も執行対象に","originalTitle":"Commission starts enforcing AI Act rules and new transparency requirements from 2 August（欧州委員会）","sourceName":"欧州委員会","publishedDate":"2026-07-31","dateNote":"発表日。執行開始は2026-08-02","url":"https://cyprus.representation.ec.europa.eu/news/commission-starts-enforcing-ai-act-rules-and-new-transparency-requirements-2-august-2026-07-31_en","body":"要約：欧州委員会がAI法の執行を本格的に始め、社会スコアリングなどの禁止行為も取り締まりの対象になった。執行には、チャットボットがAIであることの明示や、AI生成コンテンツへの目印付けといった透明性の義務も含まれる。\n欧州委員会は2026年8月2日から、AI法（AI Act）の執行を本格的に始めた。執行とは、法律を実際に運用して違反を取り締まる段階のことだ。適用されるルールには、チャットボットがAIであることを明かすこと、ディープフェイクに表示をすること、AIが作ったコンテンツに機械が読み取れる目印を付けること、といった透明性の義務が含まれる。ディープフェイクとは、AIで作った本物そっくりの偽の映像や音声などのことだ。執行にあたるのは、欧州委員会のAIオフィスと各国の当局だ。人を巧みに操るシステムや、不当な社会スコアリングといった「禁止行為」への執行も、対象に含まれる。社会スコアリングとは、人の行動を点数化して評価し、その評価によって扱いを変える仕組みのことだ。透明性に関する行動規範には、180を超える組織が署名した。社会スコアリングの禁止を明文化した世界初の包括的な規制であり、「ディストピア化を法で押し戻す」側の動きとして位置づけられる。一方で、禁止と許可の線引きを行政が運用する以上、その判断そのものがAI利用の許容範囲を決める力を持つという両面性もある。","comment":"『人を点数付けするAIはダメ』って、法律でちゃんと止めに来たのは素直にすごいと思う。ルールで未来を変えようとする大人の本気、嫌いじゃないな。","mood":"impressed","category":"AI統治","imagePath":"assets/item-8.webp"},{"id":9,"headline":"中国、AIコンパニオン規制が施行——ByteDanceとAlibabaが「人間らしいAI」機能を停止","originalTitle":"ByteDance and Alibaba to disable humanlike AI custom agents as new rules loom（South China Morning Post／Bloomberg報道、GIGAZINEが紹介）","sourceName":"South China Morning Post／Bloomberg（GIGAZINEが紹介）","publishedDate":"2026-07-06","dateNote":"報道日。規制の施行は2026-07-15","url":"https://gigazine.net/news/20260706-bytedance-alibaba-disable-humanlike-ai/","body":"要約：中国でAIコンパニオンを対象とする規制が施行され、大手IT企業が人間らしいAIを作る機能を停止した。施行を前に、ByteDanceの「豆包」とAlibabaの「通義千問」は、人間らしいAIを作れるカスタムエージェント機能を停止した。\n中国では2026年7月15日、擬人化AIとの対話サービスを対象とする「AI擬人化インタラクションサービス管理暫定弁法」が施行された。施行とは、法律やルールが実際に効力を持ち始めることだ。擬人化AIとは、人間のように振る舞うAIのことである。このルールは、相手がAIであることを明示すること、依存や中毒への警告を出すこと、2時間ごとに利用を休むよう促す通知を出すことなどを義務付けている。利用者が危機的な状態にある場合に介入すること、未成年者と仮想パートナーとの親密な関係を禁じることも盛り込まれている。感情的・対人的なAIに特化した規制としては、世界で初めてとされる。施行を前に、中国の大手IT企業ByteDanceの「豆包」とAlibabaの「通義千問」は、人間らしいAIを作れるカスタムエージェント機能を停止した。カスタムエージェントとは、利用者が性格や口調を設定して、自分専用のAIの相手役を作れる機能のことだ。人とAIの「関係性」そのものが国家の規制対象になった点が、この動きの新しさである。依存を防ぐという保護の目的と引き換えに、どのような対話や感情表現が許されるかを行政が線引きする形になっている。","comment":"AIと2時間しゃべったら『休みなさい』って言われる時代かあ。僕も夜更かしで先生に怒られるけど、相手がAIでも依存対策が要るって、結構リアルな話だよね。","mood":"wry","category":"AI統治","imagePath":"assets/item-9.webp"},{"id":13,"headline":"「ボスウェア」は従業員データを第三者と共有していた——主要9プラットフォームを大学研究チームが調査","originalTitle":"'Bossware' isn't just spying on workers—it's also sharing their data（Phys.org／ノースイースタン大学等の研究チームの調査）","sourceName":"Phys.org（ノースイースタン大学等の研究チーム調査）","publishedDate":"2026-05-29","dateNote":null,"url":"https://phys.org/news/2026-05-bossware-spying-workers.pdf","body":"要約：従業員監視ソフト主要9製品のすべてが、従業員の氏名やメールアドレスなどの個人情報を第三者と共有していたことが大学の調査で分かった。確認された共有は合わせて121件にのぼり、共有先にはFacebook、Google、Microsoftなどが含まれていた。\nノースイースタン大学、ヴァンダービルト大学、UCバークレー、コロンビア大学の研究者らが、従業員モニタリング・ソフトウェアの主要な9製品を調査した。従業員モニタリング・ソフトウェアは、通称「ボスウェア」と呼ばれる、勤務中のパソコン操作などを記録・監視するソフトだ。調査の結果、対象のすべてが、従業員の氏名、メールアドレス、勤務先といった「誰のことか分かる情報」を、第三者と共有していたことが分かった。確認された共有は合わせて121件にのぼった。共有先にはFacebook、Google、Microsoftなどが含まれていた。一部の製品は、バックグラウンド（利用者が気づかない裏側）で正確な位置情報を追跡していたという。つまり、勤務中の行動の記録が、雇用主（会社）の管理という本来の目的を超えて、広告やデータ流通の仕組みの中に流れ込んでいたことになる。監視で集めたデータが別の目的に使われる「二次流通」が、監視の及ぶ範囲を広げていく経路になっている。","comment":"仕事を見張られるだけじゃなくて、名前やメールまで広告会社に渡ってたって。『何のために集めたデータか』って約束が一番大事なのに、そこが一番ゆるいのが怖いよ。","mood":"worried","category":"スコアリング","imagePath":"assets/item-13.webp"},{"id":5,"headline":"東京・荒川区、AI顔識別カメラの実証を開始——行方不明者捜索を目的に屋外で自治体初","originalTitle":"東京・荒川区、AI顔識別カメラで捜索 日比谷線の一部駅周辺など33台（日本経済新聞）","sourceName":"日本経済新聞","publishedDate":"2026-04-27","dateNote":null,"url":"https://www.nikkei.com/article/DGXZQOUE271M40X20C26A4000000/","body":"要約：東京・荒川区が、行方不明者の捜索を目的にAI顔識別カメラ33台の実証実験を屋外で始めた。仕組みは、家族から提供を受けた行方不明の子どもや認知症の高齢者の顔写真とカメラ映像を照合し、早期発見につなげるものだ。\n東京都荒川区は2026年4月、日暮里・西日暮里駅周辺の防犯カメラ33台を、AI顔識別カメラに置き換える実証実験を開始した。実証実験とは、本格的な運用の前に、実際に使って効果や問題を確かめる取り組みのことだ。仕組みは、行方不明の子どもや認知症の高齢者の家族から顔写真の提供を受け、カメラ映像と照合して早期発見につなげるというものだ。つまり、照合の対象は不特定多数ではなく、家族から写真が提供された行方不明者に限られる形になっている。自治体による屋外での本格運用は、日本で初めてとされる。映像は7日間保存され、映像にアクセスできるのは一部の職員に制限されている。導入の目的は弱い立場の人の保護であり、運用にもこうした制限が設けられている。一方で、「街頭カメラ網と顔の照合」という仕組みそのものが、自治体レベルで整い始めた点が注目される。照合の対象リストに誰が載るのか、その決め方の透明性が、この制度の性格を左右する。","comment":"行方不明のおじいちゃんや子どもを探すためなら、応援したくなる仕組みだよね。写真は家族が出したものだけ、っていう線引きがちゃんと守られるかが大事だと思うな。","mood":"impressed","category":"監視","imagePath":"assets/item-5.webp"},{"id":16,"headline":"中国、侵襲型BCI「NEO」に世界初の商業承認——脳インプラントが医療保険の対象に","originalTitle":"China approves brain chip to overcome paralysis（Nature Biotechnology誌ニュース）","sourceName":"Nature Biotechnology","publishedDate":"2026-04-17","dateNote":"中国の国家薬品監督管理局（NMPA）の承認は2026-03-13","url":"https://www.nature.com/articles/s41587-026-03101-8","body":"要約：中国の規制当局が侵襲型BCI「NEO」に世界初の商業承認を与え、医療保険の対象にもなった。NEOは硬膜の上に置くコインほどの大きさの無線デバイスで、脊髄損傷でまひした患者の手の動きを助けることを目的としている。\n中国の国家薬品監督管理局（NMPA）は2026年3月13日、Neuracle（博瑞康）と清華大学が開発した「NEO」という装置に対し、世界初の商業承認を与えた。商業承認とは、製品として販売してよいという認可のことだ。NEOは侵襲型ブレイン・コンピュータ・インターフェース（BCI）で、脳に直接関わって信号を読み書きする技術を使う。ただしNEOは「半侵襲型」と呼ばれるタイプで、脳そのものではなく、脳を包む膜（硬膜）の上に置く方式だ。装置はコインほどの大きさの無線デバイスである。脊髄（背骨の中を通る神経）の損傷によってまひした患者の、手の動きを助けることを目的としている。承認の直後には医療保険のコードも付けられ、治療として保険が使えるようになった。さらに、最新の5か年計画（国の5年間の重点計画）では、BCIが重点的に育てる産業の一つに位置付けられている。承認、保険の適用、産業としての育成が、国の主導で一気に進んだ形だ。普及の速さと引き換えに、長期的な安全性のデータや、脳データの取り扱いに関する社会的な合意形成のプロセスは短くなりやすい点が論点になる。","comment":"脳のチップが保険の対象って、もう『未来の技術』じゃなくて普通の医療の話じゃん。僕の右目も、そのうち保険で直せる時代が来るのかな。","mood":"surprised","category":"脳・身体","imagePath":"assets/item-16.webp"},{"id":4,"headline":"EUの出入国システム（EES）が域外全境界で全面運用——顔画像と指紋の登録が標準化","originalTitle":"Entry/Exit System (EES) fully operational（欧州委員会）","sourceName":"欧州委員会","publishedDate":"2026-04-10","dateNote":null,"url":"https://home-affairs.ec.europa.eu/news/entryexit-system-ees-fully-operational-2026-04-10_en","body":"要約：EUの出入国システムが域外全境界で全面運用に入り、短期滞在者の顔画像と指紋の登録が標準化された。欧州議会調査局によれば、運用開始から約半年で5,200万件を超える国境通過が処理されたという。\nEUの出入国システム（EES）は2026年4月10日、シェンゲン圏のすべての対外国境で全面運用に入った。シェンゲン圏とは、EU加盟国の多くが参加する、国境検査なしに移動できる地域のことだ。このシステムでは、短期滞在の非EU市民について、国境を通過するたびに顔画像と指紋を含む生体情報が記録される。生体情報とは、顔や指紋といった身体の特徴を使った本人確認の情報のことだ。入国を拒否されたという情報も、国どうしで共有される仕組みになっている。欧州議会調査局のブリーフィングによれば、運用開始から約半年で5,200万件を超える国境通過が処理された。その中で、約27,000件の入国拒否と、約700件の治安リスクに当たる人の特定があったという。これまでパスポートへのスタンプなどで管理されてきた出入国の記録が、本人の申告ではなく国家側のデータベースに蓄積されていく形になる。記録を本来の目的以外（犯罪捜査への転用など）にどこまで使うのかや、保存期間をどう運用するのかが、今後の論点になる。","comment":"パスポートのスタンプ集めが趣味の人には寂しい話だね。その代わり、自分の顔と指紋が入国記録として残る時代かあ。便利さと引き換えに渡すものが増えてる気がする。","mood":"wry","category":"監視","imagePath":"assets/item-4.webp"},{"id":11,"headline":"中国、企業の信用状態を統一評価する制度へ——国務院が実施計画、信用修復の仕組みも整備","originalTitle":"Social Credit System in China – FAQs（国際法律事務所CMSによる解説。中国国務院弁公庁・国家発展改革委員会の発表に基づく）","sourceName":"CMS（国際法律事務所）解説／中国国務院弁公庁・国家発展改革委員会発表","publishedDate":"2026-04-02","dateNote":"実施計画の発表日。「信用修復管理弁法」は2026-04-01施行","url":"https://cms.law/en/chn/news-insights/social-credit-system-in-china-faqs","body":"要約：中国国務院が、企業の信用状態を統一的に総合評価する制度の実施計画を発表した。同じ年の4月1日には、一度下がった信用評価の記録を直して回復する手続きを定めた「信用修復管理弁法」も施行された。\n中国国務院弁公庁は2026年4月2日、企業の信用状態を統一的に総合評価する制度の実施計画を発表した。国務院弁公庁は、中国政府の中心的な機関の一つだ。企業を対象に、公的な信用評価を整える方向が示されており、AからDのような等級（ランク）付けも視野に入っている。これまで取引先ごとにばらばらだった信用の評価を、国が一つの物差しでまとめて行う形になる。同じ年の4月1日には、国家発展改革委員会の「信用修復管理弁法」も施行された。これは、「失信」（信用を失った状態）とされた情報について、その記録を直して回復するための手続きを定めたものだ。つまり、企業への評価と、一度下がった評価を回復する道筋の、両面で制度化が進んでいる。信用評価が個々の取引の履歴を超え、行政が一元的に等級を付ける仕組みになると、評価そのものが市場に参加するための前提条件になっていく。事業者は「スコアを下げない行動」を自ら選ぶようになるため、評価の仕組み自体が企業の行動を左右することになる。","comment":"会社にも通知表みたいな点数が付く時代かあ。点数を下げないようにビクビクするのが日常になるの、学生の僕でも息苦しさは想像できるよ。","mood":"worried","category":"スコアリング","imagePath":"assets/item-11.webp"},{"id":10,"headline":"米税関・国境警備局、隠しナンバープレートリーダーと予測分析でドライバーを監視——AP調査報道","originalTitle":"Privacy activists call for California to remove covert license plate readers（AP通信）","sourceName":"AP通信","publishedDate":"2026-02-11","dateNote":"関連する調査報道は2025年11月に公表","url":"https://portal.tds.net/news/read/article/the_associated_press-privacy_activists_call_for_california_to_remove_covert_license_plate_readers-ap/vendor/The%20Associated%20Press","body":"要約：米国境警備隊が、交通設備に隠したナンバープレート読み取り装置と予測分析でドライバーを監視していたことがAPの調査で明らかになった。2026年2月には、24を超えるプライバシー保護団体がカリフォルニア州に対し、約40台の隠し装置の撤去を求めた。\nAP通信の調査報道により、米国境警備隊が、工事用のバレルなど通常の交通設備の中に、ナンバープレートを読み取る装置を隠して設置していたことが明らかになった。工事用バレルとは、道路工事などで使う樽型の標識のことだ。読み取った車の走行パターンは、予測インテリジェンス・プログラムで分析されていた。予測インテリジェンス・プログラムとは、集めたデータから「不審」かどうかを予測する仕組みのことだ。この分析で不審と判定したドライバーを、停車させて調べていたという。関連する調査報道は2025年11月に公表されている。2026年2月には、24を超えるプライバシー保護団体がカリフォルニア州に対し、サンディエゴ郡とインペリアル郡で見つかった約40台の隠し装置の撤去を求めた。この仕組みでは、本人は監視されていること自体を知ることができない。疑いをかけられても反論する機会を持ちにくい点が、問題として指摘されている。容疑があるかどうかではなく、移動パターンの統計的な「異常さ」が取締りのきっかけになる点も、この仕組みの特徴だ。","comment":"工事のバレルにカメラが隠れてたって、映画の話じゃないんだよね。知らないうちに走行パターンをチェックされてたって聞くと、普通にドライブするのも落ち着かないなあ。","mood":"surprised","category":"AI統治","imagePath":"assets/item-10.webp"},{"id":6,"headline":"米移民当局、顔・指紋照合アプリ「Mobile Fortify」を大規模運用——DHSが使用を認める","originalTitle":"Masked agents, face scans and a question: Are you a citizen?（AP通信）","sourceName":"AP通信","publishedDate":"2026-01-30","dateNote":null,"url":"https://portal.tds.net/news/read/article/the_associated_press-masked_agents_face_scans_and_a_question_are_you_a-ap/vendor/The%20Associated%20Press","body":"要約：米移民当局が、顔と指紋をその場で照合するアプリ「Mobile Fortify」を取締りの現場で大規模に使っていることを国土安全保障省が認めた。イリノイ州とシカゴ市は、このアプリが現場で10万回以上使用されたとして訴訟を提起している。\nAP通信の取材に対し、米国土安全保障省（DHS）は、移民取締りの現場でNEC製の顔認証・指紋照合アプリ「Mobile Fortify」を使用していることを認めた。このアプリは連邦政府のデータベースと接続しており、路上で出会った人の顔や指紋を、その場ですぐに照合できる。従来は書類の提示で行われてきた本人確認が、スマートフォンで身体の特徴を読み取る形に置き換わりつつある。イリノイ州とシカゴ市は、このアプリが現場で10万回以上使用されたとして訴訟を提起している。米国市民が誤って拘束された事例も報告されているという。本人確認が「書類の提示」から「身体そのもののデータベース照合」へ移ると、間違った照合結果が出たときの不利益は、照合される側の人が負う形になりやすい。照合に使われるデータベースの統合範囲が広がるほど、「市民であること」の証明が個人側の負担になっていく構造が強まる。","comment":"スマホで顔をかざせば『市民かどうか』が分かるって、間違えられた人の話を読むと怖いよね。機械の判定ミスのツケを、普通の人が払うのは割に合わないよ。","mood":"worried","category":"監視","imagePath":"assets/item-6.webp"},{"id":7,"headline":"学習者の感情を推定するAIの研究——顔・音声・テキストから感情状態を読み取る","originalTitle":"A deep learning approach to emotionally intelligent AI for improved learning outcomes（Scientific Reports、査読誌）","sourceName":"Scientific Reports（査読誌）","publishedDate":"2026-01-24","dateNote":"2026-01-24受理、オンライン公開","url":"https://doi.org/10.1038/s41598-026-37750-1","body":"要約：学習者の顔の表情や声、テキストから感情の状態を推定し学習支援に活かすAIの研究が発表された。研究チームは既存の感情認識データセットでモデルの有効性を検証し、学習成果の向上につながると主張している。\nWuらの研究チームは、学習者の顔の表情、発話（話し方や声）、テキスト入力を組み合わせて、その人の感情の状態を推定し、学習支援に活かす仕組みを学術誌「Scientific Reports」に発表した。この仕組みは「マルチモーダル深層学習」と呼ばれる、複数の種類の情報をAIにまとめて学習させる技術を使っている。マルチモーダルとは、画像・音声・文章といった異なる種類の情報を組み合わせることを指す。研究チームは、感情認識のための既存のデータセット（AffectNet、IEMOCAPなど）を使ってモデルの有効性を検証した。そのうえで、この仕組みが学習成果の向上につながると主張している。つまり、授業中の「退屈そう」「困っている」といった内面の状態まで、機械が読み取ることを目指す研究だ。こうした感情推定を、教育現場の標準的な機能として組み込んでいく方向が示されている。一方で、EUのAI法は職場や教育の現場での感情推論を原則として禁止しており、技術の普及と規制の整備の進み方の差が論点になっている。","comment":"授業中の顔や声から気持ちを読み取るAIかあ。眠い日に限って『集中してません』ってバレる未来が見える…。学生の味方なのか監視役なのか、際どいところだね。","mood":"sleepy","category":"監視","imagePath":"assets/item-7.webp"}],"counts":{"total":25,"byCategory":[{"category":"監視","count":9},{"category":"AI統治","count":5},{"category":"スコアリング","count":3},{"category":"デジタルID・通貨","count":2},{"category":"脳・身体","count":5},{"category":"軍事","count":1}]},"latestPublishedDate":"2026-12-04","categories":["監視","AI統治","スコアリング","デジタルID・通貨","脳・身体","軍事"]};</script>
+<script>
 
-  <script>
-    (() => {
-      const filters = [...document.querySelectorAll('.filter')];
-      const articles = [...document.querySelectorAll('.article')];
-      const status = document.getElementById('result-status');
+"use strict";
+var DATA = window.__STATIC_DATA__;
+var FACES = {
+  smirk: { src: "assets/face-smirk.png", label: "にやりとした" },
+  surprised: { src: "assets/face-surprised.png", label: "驚いた" },
+  worried: { src: "assets/face-worried.png", label: "心配そうな" },
+  impressed: { src: "assets/face-impressed.png", label: "感心した" },
+  wry: { src: "assets/face-wry.png", label: "苦笑いの" },
+  sleepy: { src: "assets/face-sleepy.png", label: "眠そうな" }
+};
+var COLLAPSE_MIN_SENTENCES = 5;
+var PREVIEW_SENTENCES = 3;
+var activeCategory = null;
 
-      filters.forEach((button) => {
-        button.addEventListener('click', () => {
-          const selected = button.dataset.filter;
-          let visible = 0;
-          filters.forEach((item) => {
-            const active = item === button;
-            item.classList.toggle('is-active', active);
-            item.setAttribute('aria-pressed', String(active));
-          });
-          articles.forEach((article) => {
-            const show = selected === 'すべて' || article.dataset.category === selected;
-            article.hidden = !show;
-            if (show) visible += 1;
-          });
-          status.textContent = visible + '件を表示中';
-        });
-      });
+function formatDate(iso) { return iso.split("-").join("."); }
 
-      document.querySelectorAll('.read-more').forEach((button) => {
-        button.addEventListener('click', () => {
-          const target = document.getElementById(button.getAttribute('aria-controls'));
-          if (!target) return;
-          const expanded = button.getAttribute('aria-expanded') === 'true';
-          target.hidden = expanded;
-          button.setAttribute('aria-expanded', String(!expanded));
-          button.textContent = expanded ? '続きを読む' : '閉じる';
-        });
-      });
-    })();
-  </script>
+function el(tag, className, text) {
+  var node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined && text !== null) node.textContent = text;
+  return node;
+}
+
+function splitSentences(text) {
+  var closers = { "」": 1, "』": 1, "）": 1, "〕": 1, "】": 1, "〉": 1, "》": 1, "”": 1, "’": 1 };
+  var sentences = [];
+  var current = "";
+  var pendingEnd = false;
+  for (var i = 0; i < text.length; i++) {
+    var ch = text.charAt(i);
+    if (pendingEnd && !closers[ch]) {
+      var done = current.trim();
+      if (done.length > 0) sentences.push(done);
+      current = "";
+      pendingEnd = false;
+    }
+    current += ch;
+    if (ch === "。" || ch === "！" || ch === "？") pendingEnd = true;
+  }
+  var tail = current.trim();
+  if (tail.length > 0) sentences.push(tail);
+  return sentences;
+}
+
+function bodyParts(item) {
+  var text = item.body;
+  var firstEnd = text.indexOf("。");
+  var secondEnd = firstEnd >= 0 ? text.indexOf("。", firstEnd + 1) : -1;
+  var dashIdx = text.indexOf("――");
+  var opening = null;
+  var rest = "";
+  if (dashIdx >= 0 && (firstEnd === -1 || dashIdx < firstEnd)) {
+    opening = text.slice(0, dashIdx) + "。";
+    rest = text.slice(dashIdx + 2).replace(/^\s+/, "");
+  } else if (secondEnd >= 0) {
+    opening = text.slice(0, secondEnd + 1);
+    rest = text.slice(secondEnd + 1).replace(/^\s+/, "");
+  } else if (firstEnd >= 0) {
+    opening = text.slice(0, firstEnd + 1);
+    rest = text.slice(firstEnd + 1).replace(/^\s+/, "");
+  }
+  return { opening: opening, rest: rest, text: text };
+}
+
+function createBody(item, className) {
+  var wrap = el("div");
+  var parts = bodyParts(item);
+  var p = el("p", className);
+  var bodyId = "body-" + item.id;
+  p.id = bodyId;
+  if (parts.opening === null) {
+    p.textContent = parts.text;
+    wrap.appendChild(p);
+    return wrap;
+  }
+  var sentences = splitSentences(parts.rest);
+  var collapsible = sentences.length >= COLLAPSE_MIN_SENTENCES;
+  var expanded = false;
+  var btn = null;
+  function paint() {
+    p.textContent = "";
+    var strong = el("strong", null, parts.opening);
+    p.appendChild(strong);
+    var visible = collapsible && !expanded
+      ? sentences.slice(0, PREVIEW_SENTENCES).join("")
+      : parts.rest;
+    if (visible) {
+      p.appendChild(document.createElement("br"));
+      p.appendChild(document.createTextNode(visible));
+    }
+    if (btn) {
+      btn.textContent = expanded ? "閉じる" : "続きを読む";
+      btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+    }
+  }
+  if (collapsible) {
+    btn = el("button", "read-more");
+    btn.type = "button";
+    btn.setAttribute("aria-controls", bodyId);
+    btn.addEventListener("click", function () {
+      expanded = !expanded;
+      paint();
+    });
+  }
+  paint();
+  wrap.appendChild(p);
+  if (btn) wrap.appendChild(btn);
+  return wrap;
+}
+
+function createImage(item) {
+  if (!item.imagePath) return null;
+  var figure = el("figure", "item-image");
+  var img = el("img");
+  img.src = item.imagePath;
+  img.alt = "「" + item.headline + "」のイメージ画像";
+  img.loading = "lazy";
+  figure.appendChild(img);
+  figure.appendChild(el("figcaption", "doc-mono",
+    "イメージ画像（AI生成イラスト）— 実際の報道写真ではありません"));
+  return figure;
+}
+
+function createComment(item) {
+  if (!item.comment) return null;
+  var face = FACES[item.mood] || FACES.smirk;
+  var box = el("div", "comment-box");
+  var img = el("img");
+  img.src = face.src;
+  img.alt = face.label + "倉田くんの顔イラスト";
+  img.loading = "lazy";
+  box.appendChild(img);
+  var inner = el("div");
+  inner.appendChild(el("p", "comment-label", "倉田くんのひと言"));
+  inner.appendChild(el("p", "comment-text", item.comment));
+  box.appendChild(inner);
+  return box;
+}
+
+function createSourceLine(item) {
+  var box = el("div", "source-line doc-mono");
+  var line = item.sourceName + "／" + formatDate(item.publishedDate);
+  if (item.dateNote) line += "（" + item.dateNote + "）";
+  box.appendChild(el("p", null, line));
+  box.appendChild(el("p", "orig", "原題：" + item.originalTitle));
+  var a = el("a", "source-link", "元記事を読む →");
+  a.href = item.url;
+  a.target = "_blank";
+  a.rel = "noreferrer";
+  box.appendChild(a);
+  return box;
+}
+
+function createStamp(category) {
+  return el("span", "stamp", category);
+}
+
+function createLead(item) {
+  var article = el("article", "lead");
+  var meta = el("div", "meta-row");
+  meta.appendChild(el("span", "lead-date doc-mono", formatDate(item.publishedDate)));
+  meta.appendChild(createStamp(item.category));
+  meta.appendChild(el("span", "lead-tag doc-mono", "最新収録"));
+  article.appendChild(meta);
+  article.appendChild(el("h2", "lead-headline doc-serif", item.headline));
+  var image = createImage(item);
+  if (image) article.appendChild(image);
+  article.appendChild(createBody(item, "body-lead"));
+  var comment = createComment(item);
+  if (comment) article.appendChild(comment);
+  var sourceWrap = el("div", "source-wrap-lead");
+  sourceWrap.appendChild(createSourceLine(item));
+  article.appendChild(sourceWrap);
+  return article;
+}
+
+function createEntry(item) {
+  var article = el("article", "entry");
+  var meta = el("div", "meta-row");
+  meta.appendChild(el("span", "row-date doc-mono", formatDate(item.publishedDate)));
+  meta.appendChild(createStamp(item.category));
+  article.appendChild(meta);
+  article.appendChild(el("h3", "row-headline doc-serif", item.headline));
+  var image = createImage(item);
+  if (image) article.appendChild(image);
+  article.appendChild(createBody(item, "body-row"));
+  var comment = createComment(item);
+  if (comment) article.appendChild(comment);
+  var actions = el("div", "row-actions");
+  var open = false;
+  var toggle = el("button", "source-toggle", "出典を見る");
+  toggle.type = "button";
+  toggle.setAttribute("aria-expanded", "false");
+  var sourceWrap = el("div", "source-wrap-row");
+  sourceWrap.style.display = "none";
+  sourceWrap.appendChild(createSourceLine(item));
+  toggle.addEventListener("click", function () {
+    open = !open;
+    toggle.textContent = open ? "出典を閉じる" : "出典を見る";
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    sourceWrap.style.display = open ? "" : "none";
+  });
+  actions.appendChild(toggle);
+  actions.appendChild(el("span", "row-source-name doc-mono", item.sourceName));
+  article.appendChild(actions);
+  article.appendChild(sourceWrap);
+  return article;
+}
+
+function countFor(category) {
+  for (var i = 0; i < DATA.counts.byCategory.length; i++) {
+    if (DATA.counts.byCategory[i].category === category) {
+      return DATA.counts.byCategory[i].count;
+    }
+  }
+  return 0;
+}
+
+function renderFilter() {
+  var row = document.getElementById("filter-row");
+  row.textContent = "";
+  function addButton(label, value, count) {
+    var btn = el("button", "filter-btn");
+    btn.type = "button";
+    var active = activeCategory === value;
+    btn.setAttribute("aria-pressed", active ? "true" : "false");
+    btn.appendChild(document.createTextNode(label));
+    var span = el("span", "filter-count doc-mono", String(count));
+    btn.appendChild(span);
+    btn.addEventListener("click", function () {
+      activeCategory = activeCategory === value ? null : value;
+      render();
+    });
+    row.appendChild(btn);
+  }
+  addButton("すべて", null, DATA.counts.total);
+  DATA.categories.forEach(function (category) {
+    addButton(category, category, countFor(category));
+  });
+}
+
+function renderList() {
+  var section = document.getElementById("list");
+  section.textContent = "";
+  var list = DATA.items.filter(function (item) {
+    return activeCategory === null || item.category === activeCategory;
+  });
+  if (list.length === 0) {
+    section.appendChild(el("p", "empty",
+      "このカテゴリにはまだ収録がありません。"));
+    return;
+  }
+  var lead = activeCategory === null ? list[0] : null;
+  var rest = lead ? list.slice(1) : list;
+  if (lead) section.appendChild(createLead(lead));
+  rest.forEach(function (item) {
+    section.appendChild(createEntry(item));
+  });
+}
+
+function render() {
+  renderFilter();
+  renderList();
+}
+
+render();
+
+</script>
 </body>
 </html>
